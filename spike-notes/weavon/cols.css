@@ -1,0 +1,5 @@
+/* Minimal repro: the exact CSS the WeasyPrint path uses for the two-column body. */
+.cols { column-count: 2; column-gap: 0.15in; }
+h1.ch { column-span: all; }
+h2 { column-span: all; }
+table.gear { column-span: all; }

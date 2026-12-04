@@ -221,10 +221,188 @@ def to_speech():
     # also full transcript
     open(f"{BASE}/audio/transcript.txt","w").write(intro+"\n\n"+"\n\n".join(cs))
 
+# ================= WEAVON RENDER (spike: --target weavon) =================
+# Emits a weavon *book project* (weavon.yaml + one Markdown file per chapter) that
+# `weavon build --trust-config` turns into PDF/EPUB/DOCX/HTML. Weavon's embedded PDF
+# engine reads no CSS, so page geometry comes from weavon's own YAML variables and
+# everything else is expressed in Pandoc-flavoured Markdown. Known gaps that this
+# target cannot close are listed in spike-notes/03-prototype-gaps.md -- they are
+# rendered as honest degradations here, never faked.
+
+WEAVON_FROM = ("markdown+fenced_divs+bracketed_spans+raw_html+superscript"
+               "+pipe_tables+smart+yaml_metadata_block")
+
+def _sc(text):
+    """Pandoc bracketed span with the .smallcaps class (weavon renders true small caps)."""
+    return "[" + text.replace("]", r"\]") + "]{.smallcaps}"
+
+def _wtoken(m):
+    token = m.group(1); words = token.split()
+    if words and all(w.lower() in _DICE for w in words):
+        # GAP: weavon has no per-span font, so the Genesys glyph font cannot be applied
+        # to these runs (see gaps log G4). Degrade to the small-caps die/symbol name.
+        return _sc(" ".join(w.lower() for w in words))
+    return _sc(token)
+
+def md_weavon(s):
+    s = re.sub(r'\[\[(.+?)\]\]', _wtoken, s)
+    s = s.replace("\u25cf", _sc("difficulty"))
+    s = re.sub(r'\{\{(\d+)\}\}', r'<sup>\1</sup>', s)   # superscript endnote marker
+    return s.replace("\n", " ").strip()
+
+def _cell(s):
+    return md_weavon(s).replace("|", r"\|")
+
+def _pipe_table(columns, rows):
+    cols = [_cell(str(c)) for c in columns]
+    out = ["| " + " | ".join(cols) + " |",
+           "|" + "|".join("---" for _ in cols) + "|"]
+    for r in rows:
+        cells = [_cell(str(c)) for c in r]
+        cells += [""] * (len(cols) - len(cells))
+        out.append("| " + " | ".join(cells[:len(cols)]) + " |")
+    return "\n".join(out)
+
+def sb_weavon(b):
+    """Statblock. GAP G5: weavon drops the div+class, so the panel frame is lost;
+    the content still renders, as a bold name line + characteristics table + fields."""
+    o = ["::: statblock"]
+    nm = md_weavon(b.get("name", "")); kind = md_weavon(b.get("kind", ""))
+    head = f"**{nm}**" + (f" *({kind})*" if kind else "")
+    o.append(head)
+    if b.get("desc"): o.append(md_weavon(b["desc"]))
+    chars = b.get("chars"); deriv = b.get("derived")
+    if chars:
+        hs = list(chars) + (list(deriv) if deriv else [])
+        vs = [chars[k] for k in chars] + ([deriv[k] for k in deriv] if deriv else [])
+        o.append(_pipe_table(hs, [vs]))
+    for f in b.get("fields", []):
+        lbl = md_weavon(f.get("label", "")); txt = md_weavon(f.get("text", ""))
+        o.append((f"**{lbl}:** " if lbl else "") + txt)
+    o.append(":::")
+    return "\n\n".join(o)
+
+def block_weavon(b):
+    t = b["type"]
+    if t == "h2":  return "## "   + md_weavon(b["text"])
+    if t == "h3":  return "### "  + md_weavon(b["text"])
+    if t == "h4":  return "#### " + md_weavon(b["text"])
+    if t == "scenario": return "### " + md_weavon(b["text"])
+    if t == "p":
+        st = b.get("style", "body"); txt = md_weavon(b["text"])
+        if st == "act": return "#### " + txt
+        if st == "chk": return "::: chk\n\n" + txt + "\n\n:::"
+        return txt
+    if t == "readaloud": return "::: readaloud\n\n*" + md_weavon(b["text"]) + "*\n\n:::"
+    if t == "synopsis":  return "::: synopsis\n\n**Synopsis.** " + md_weavon(b["text"]) + "\n\n:::"
+    if t == "example":   return "::: example\n\n" + md_weavon(b["text"]) + "\n\n:::"
+    if t == "sidebar":
+        body = "\n\n".join(md_weavon(p) for p in b.get("body", []))
+        return "::: sidebar\n\n#### " + md_weavon(b["title"]) + "\n\n" + body + "\n\n:::"
+    if t == "procedure":
+        steps = "\n".join(f"{i+1}. {md_weavon(s)}" for i, s in enumerate(b.get("steps", [])))
+        return "::: procedure\n\n#### " + md_weavon(b["title"]) + "\n\n" + steps + "\n\n:::"
+    if t == "list":
+        return "\n".join("- " + md_weavon(i) for i in b["items"])
+    if t == "table":
+        return _pipe_table(b["columns"], b["rows"])
+    if t == "statblock": return sb_weavon(b)
+    if t == "endnotes":
+        lis = "\n".join(f"{i+1}. {md_weavon(x)}" for i, x in enumerate(b["items"]))
+        return ("::: endnotes\n\n#### " + md_weavon(b.get("title", "Notes"))
+                + "\n\n" + lis + "\n\n:::")
+    return ""
+
+def _slug(s):
+    return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s.lower())).strip('-')[:40]
+
+def to_weavon(outdir):
+    """Write a weavon book project (weavon.yaml + chapter Markdown) into outdir."""
+    import shutil
+    m = DOC["meta"]
+    os.makedirs(outdir, exist_ok=True)
+    # weavon's build sandbox refuses paths outside the project root, so the cover
+    # art is copied in rather than referenced as ../../assets (gap G6).
+    os.makedirs(os.path.join(outdir, "assets"), exist_ok=True)
+    shutil.copy2(f"{BASE}/assets/cover-festoon.png", os.path.join(outdir, "assets"))
+    rel_assets = "assets"
+    files = []
+
+    # ---- 00 front matter file: carries the page geometry + cover + legal ----
+    # weavon.yaml rejects papersize/margin/fontsize as unknown keys; the chapter
+    # file's own YAML front matter is the only place the embedded PDF engine reads
+    # them from in book mode (verified -- see gaps log G1).
+    front = [
+        "---",
+        'papersize: 5.5in,8.5in',    # -> 396 x 612 pt
+        'margin: 0.5in',             # uniform only; no spine gutter (gap G2)
+        'fontsize: 7.5pt',           # closest match to the 7pt digest body
+        'lang: en',
+        "---",
+        "",
+        # weavon has no title-page mechanism: the book preset prints the project
+        # title + subtitle as an inline title block at the top of page 1, and this
+        # image + tagline follow it in the normal text flow (gap G8).
+        f"![]({rel_assets}/cover-festoon.png)",
+        "",
+        f'> *{md_weavon(m["tagline"])}*',
+        "",
+        _sc(m["system"]),
+        "",
+    ]
+    front += [md_weavon(p) + "\n" for p in m["legal"]]
+    fn = "00-front.md"
+    open(os.path.join(outdir, fn), "w").write("\n".join(front))
+    files.append(fn)
+
+    # ---- one file per chapter ----
+    for ci, ch in enumerate(DOC["chapters"], start=1):
+        parts = [f'# {md_weavon(str(ch["title"]))}', ""]
+        for b in ch["blocks"]:
+            frag = block_weavon(b)
+            if frag:
+                parts.append(frag); parts.append("")
+        fn = f"{ci:02d}-{_slug(str(ch['title']))}.md"
+        open(os.path.join(outdir, fn), "w").write("\n".join(parts))
+        files.append(fn)
+
+    # ---- weavon's own project file ----
+    wy = [
+        "# Generated by render.py --target weavon. Do not edit; edit content.yaml.",
+        f'title: "{m["title"]}"',
+        f"from: {WEAVON_FROM}",
+        # weavon refuses an output-dir outside the project root, so the book builds
+        # into build/weavon/out and the Makefile copies the PDF to dist/ (gap G6).
+        "output-dir: out",
+        "pdf-engine: embedded",
+        "toc: true",            # real TOC in HTML/EPUB; a no-op for PDF (gap G3)
+        "toc-depth: 2",
+        "search: true",
+        "metadata:",
+        "  lang: en",
+        f'  subtitle: "{m["subtitle"]}"',
+        "chapters:",
+    ] + [f"  - {f}" for f in files] + [
+        "targets: [pdf, epub, docx, html]",
+        "",
+    ]
+    open(os.path.join(outdir, "weavon.yaml"), "w").write("\n".join(wy))
+    return outdir, files
+
 if __name__=="__main__":
     os.makedirs(f"{BASE}/build",exist_ok=True)
-    content = sys.argv[1] if len(sys.argv)>1 else None
-    out = sys.argv[2] if len(sys.argv)>2 else f"{BASE}/build/book.html"
+    argv = sys.argv[1:]
+    target = "html"
+    if "--target" in argv:
+        i = argv.index("--target"); target = argv[i+1]; del argv[i:i+2]
+    if target == "weavon":
+        outdir = argv[0] if argv else f"{BASE}/build/weavon"
+        d, files = to_weavon(outdir)
+        total = sum(os.path.getsize(os.path.join(d, f)) for f in files)
+        print("weavon project ->", d, f"({len(files)} markdown files, {total} bytes + weavon.yaml)")
+        sys.exit(0)
+    content = argv[0] if argv else None
+    out = argv[1] if len(argv)>1 else f"{BASE}/build/book.html"
     if content:                     # alternate doc (e.g. styleguide.yaml); no narration
         DOC = yaml.load(open(content))
     to_html(out)
