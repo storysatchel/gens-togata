@@ -1,0 +1,36 @@
+# Q4 — small caps: real small caps, or just uppercased text?
+# pdffonts shows weavon embeds only Arimo Regular/Bold/Oblique — no separate
+# small-caps face, so the question is whether the run is synthesised small caps
+# or plain capitals.
+
+# METHOD NOTE: pdftotext -bbox reports a uniform per-LINE box height (7.12 pt
+# for every word below), so it cannot settle this on its own. The answer comes
+# from a 500 dpi crop of the exact word box: spike-notes/evidence/img/
+# q4-weavon-smallcaps-zoom.png, produced by crop_word.py.
+
+## weavon — dist/Gens Togata (weavon).pdf page 17
+   $ pdftotext -bbox -f 17 -l 17 'dist/Gens Togata (weavon).pdf' -
+   ADVANTAGE                box h=  7.12pt   (no reference word on the line)
+   ADVANTAGE                box h=  7.12pt   (no reference word on the line)
+   BOOST                    box h=  7.12pt   (no reference word on the line)
+   SETBACK                  box h=  7.12pt   (no reference word on the line)
+   SUCCESS                  box h=  7.12pt   (no reference word on the line)
+   ADVANTAGE                box h=  7.12pt   (no reference word on the line)
+   BOOST                    box h=  7.12pt   (no reference word on the line)
+   SUCCESS                  box h=  7.12pt   (no reference word on the line)
+
+## weavon (setting tags) — dist/Gens Togata (weavon).pdf page 79
+   $ pdftotext -bbox -f 79 -l 79 'dist/Gens Togata (weavon).pdf' -
+   FATED                    box h=  7.12pt   (no reference word on the line)
+
+## RESULT (visual, q4-weavon-smallcaps-zoom.png)
+   'BOOST' is set in TRUE SMALL CAPS: the capitals sit at about x-height,
+   clearly shorter than the ascenders of 'banked' and the cap of '(a' on the
+   same line. weavon synthesises them from Arimo; `[x]{.smallcaps}` works.
+
+## takumi, same tokens
+   The Takumi build renders [[boost]] etc. as glyphs from the embedded
+   GenesysGlyphsAndDice face, so there is no word to measure — the dice are
+   symbols, not text.  Confirmed by pdffonts (CIOBXE+GenesysGlyphsAndDice)
+   and visible in spike-notes/evidence/img/sbs-glyphs.png (left page).
+   The weavon side spells the die out instead: a legible but different product.

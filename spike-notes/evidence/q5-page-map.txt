@@ -1,131 +1,149 @@
 # Q5 — construct -> page map, both builds
 # built by matching content.yaml prose probes against per-page pdftotext output
 
-  weasyprint   dist/Gens Togata.pdf  (52 pages, body starts p5)
-  weavon       dist/Gens Togata (weavon).pdf  (56 pages, body starts p1)
+  takumi       dist/Gens Togata.pdf  (113 pages, body starts p5)
+  weavon       dist/Gens Togata (weavon).pdf  (112 pages, body starts p1)
 
-construct             weasyprint    weavon      located / total blocks
+construct             takumi        weavon      located / total blocks
 ------------------------------------------------------------------------
-dice_glyphs           34 on 13pp    36 on 14pp  first: p13 vs p11
-endnote_markers       4 on 1pp      5 on 2pp    first: p6 vs p2
-endnotes_block        1 on 1pp      1 on 1pp    first: p7 vs p4
-h1_chapter_opening    14 on 14pp    14 on 14pp  first: p5 vs p1
-h2_banner             1 on 1pp      1 on 1pp    first: p5 vs p2
-procedure             1 on 1pp      3 on 2pp    first: p31 vs p34
-readaloud             7 on 3pp      7 on 4pp    first: p32 vs p36
-sidebar               7 on 6pp      10 on 9pp   first: p5 vs p2
-smallcaps_tags        2 on 2pp      3 on 3pp    first: p7 vs p4
-statblock             62 on 22pp    62 on 27pp  first: p8 vs p5
-table_fullwidth       6 on 4pp      6 on 5pp    first: p16 vs p15
+dice_glyphs           56 on 29pp    58 on 28pp  first: p20 vs p15
+endnote_markers       27 on 17pp    25 on 18pp  first: p5 vs p2
+endnotes_block        2 on 2pp      2 on 2pp    first: p13 vs p6
+h1_chapter_opening    9 on 9pp      9 on 9pp    first: p5 vs p1
+h2_banner             23 on 14pp    23 on 15pp  first: p6 vs p1
+procedure             3 on 3pp      7 on 7pp    first: p41 vs p37
+readaloud             16 on 12pp    14 on 10pp  first: p76 vs p79
+sidebar               3 on 3pp      5 on 5pp    first: p9 vs p3
+smallcaps_tags        2 on 2pp      2 on 2pp    first: p76 vs p79
+statblock             89 on 38pp    88 on 43pp  first: p15 vs p8
+table_fullwidth       11 on 9pp     13 on 11pp  first: p24 vs p20
 
 
 # Chapter page breaks  (.chapter { page-break-before: always })
-  weasyprint   14/14 of the 14 chapter headings start their own page
-  weavon       1/14 of the 14 chapter headings start their own page
+  takumi       9/9 of the chapter headings start their own page
+  weavon       2/9 of the chapter headings start their own page
       mid-page: p1  Introduction
-      mid-page: p2  Setting Overview
-      mid-page: p9  New Skills
-      mid-page: p10  New Talents
-      mid-page: p14  Chapter 2: Gear and Vehicles
-      mid-page: p22  Adversaries
-      mid-page: p31  The Theater of Power
-      mid-page: p36  Starter Scenarios
-      mid-page: p40  Running Imperial Rome
-      mid-page: p42  A Gazetteer of the Roman World
-      mid-page: p49  Dramatis Personae
-      mid-page: p53  Common Terms
-      mid-page: p54  Appendix: Sources & Resources
+      mid-page: p7  Chapter 1: Character Creation
+      mid-page: p24  Chapter 2: Equipment and Vehicles
+      mid-page: p34  Chapter 3: The Theater of Power
+      mid-page: p55  Chapter 5: Adversaries
+      mid-page: p71  Chapter 6: The Game Master
+      mid-page: p108  Appendix I: Lexicon
 
 # Same item, where it lands in each build (first 12 per construct)
 
-## dice_glyphs  (25 items matched in both)
-   wp p29   weavon p34    1 token(s): ['advantage']
-   wp p37   weavon p41    1 token(s): ['triumph']
-   wp p14   weavon p13    2 token(s): ['boost boost', 'boost']
-   wp p30   weavon p34    2 token(s): ['boost boost', 'setback']
-   wp p14   weavon p12    2 token(s): ['success', 'boost']
-   wp p14   weavon p12    3 token(s): ['advantage advantage', 'boost', 'setback']
-   wp p14   weavon p12    3 token(s): ['success', 'advantage', 'boost']
-   wp p19   weavon p18    1 token(s): ['boost']
-   wp p18   weavon p17    1 token(s): ['difficulty difficulty difficulty']
-   wp p17   weavon p17    2 token(s): ['boost', 'difficulty difficulty difficulty difficulty
-   wp p17   weavon p16    2 token(s): ['boost', 'setback']
-   wp p18   weavon p18    1 token(s): ['difficulty difficulty']
-   … 13 more (see spike-notes/evidence/q5-page-map-diff.json)
+## dice_glyphs  (36 items matched in both)
+   tk p38   weavon p37    1 token(s): ['advantage']
+   tk p38   weavon p37    2 token(s): ['boost boost', 'setback']
+   tk p21   weavon p17    2 token(s): ['success', 'boost']
+   tk p21   weavon p17    3 token(s): ['advantage advantage', 'boost', 'setback']
+   tk p21   weavon p17    3 token(s): ['success', 'advantage', 'boost']
+   tk p32   weavon p30    1 token(s): ['boost boost']
+   tk p88   weavon p90    1 token(s): ['boost']
+   tk p78   weavon p80    1 token(s): ['triumph']
+   tk p22   weavon p18    2 token(s): ['boost boost', 'boost']
+   tk p31   weavon p92    2 token(s): ['boost', 'setback']
+   tk p28   weavon p25    3 token(s): ['difficulty difficulty', 'difficulty difficulty diffi
+   tk p102  weavon p29    1 token(s): ['difficulty difficulty difficulty']
+   … 24 more (see spike-notes/evidence/q5-page-map-diff.json)
 
-## endnote_markers  (4 items matched in both)
-   wp p6    weavon p2     1 marker(s): Birth set the baseline, not achievement.
-   wp p6    weavon p3     1 marker(s): Roman law did not pretend to treat every
-   wp p6    weavon p3     1 marker(s): The city of Rome held perhaps a million 
-   wp p6    weavon p2     3 marker(s): Slaves were property, “looked upon in la
+## endnote_markers  (24 items matched in both)
+   tk p5    weavon p2     1 marker(s): His friends were sad at being about to l
+   tk p11   weavon p4     1 marker(s): *Clientela*, the relationship between pa
+   tk p11   weavon p4     1 marker(s): The *paterfamilias*, the legally indepen
+   tk p11   weavon p5     2 marker(s): Rome's imperial population is uncertain:
+   tk p11   weavon p4     3 marker(s): Roman law treated enslaved people as pos
+   tk p12   weavon p6     1 marker(s): Beyond the *limes*, the frontier zone, l
+   tk p12   weavon p6     1 marker(s): Farther east, Roman writers associated *
+   tk p12   weavon p5     1 marker(s): Public priesthoods honour Rome's gods an
+   tk p79   weavon p82    1 marker(s): Rome and the Alban Hills, autumn, c. 90 
+   tk p80   weavon p83    1 marker(s): **The informer.** At dusk on the second 
+   tk p81   weavon p84    2 marker(s): **What's going on:** Phileros has never 
+   tk p82   weavon p85    2 marker(s): **What's going on:** run the hearing as 
+   … 12 more (see spike-notes/evidence/q5-page-map-diff.json)
 
-## endnotes_block  (1 items matched in both)
-   wp p7    weavon p4     Setting Overview: 7 notes
+## endnotes_block  (2 items matched in both)
+   tk p13   weavon p6     Introduction: 14 notes
+   tk p104  weavon p104   Chapter 6: The Game Master: 54 notes
 
-## h1_chapter_opening  (14 items matched in both)
-   wp p5    weavon p1     Introduction
-   wp p6    weavon p2     Setting Overview
-   wp p8    weavon p5     Chapter 1: Character Creation
-   wp p11   weavon p9     New Skills
-   wp p13   weavon p10    New Talents
-   wp p16   weavon p14    Chapter 2: Gear and Vehicles
-   wp p22   weavon p22    Adversaries
-   wp p28   weavon p31    The Theater of Power
-   wp p32   weavon p36    Starter Scenarios
-   wp p36   weavon p40    Running Imperial Rome
-   wp p39   weavon p42    A Gazetteer of the Roman World
-   wp p46   weavon p49    Dramatis Personae
+## h1_chapter_opening  (9 items matched in both)
+   tk p5    weavon p1     Introduction
+   tk p14   weavon p7     Chapter 1: Character Creation
+   tk p28   weavon p24    Chapter 2: Equipment and Vehicles
+   tk p36   weavon p34    Chapter 3: The Theater of Power
+   tk p43   weavon p41    Chapter 4: The Roman World
+   tk p56   weavon p55    Chapter 5: Adversaries
+   tk p69   weavon p71    Chapter 6: The Game Master
+   tk p109  weavon p108   Appendix I: Lexicon
+   tk p111  weavon p110   Appendix II: Sources & Resources
+
+## h2_banner  (23 items matched in both)
+   tk p6    weavon p1     Introduction -> Roleplaying in Imperial Rome
+   tk p6    weavon p3     Introduction -> Setting Rules
+   tk p6    weavon p2     Introduction -> Welcome to Gens Togata
+   tk p7    weavon p3     Chapter 2: Equipment and Vehicles -> Social Instruments
+   tk p7    weavon p3     Introduction -> What Rome Looked Like
+   tk p12   weavon p5     Introduction -> Adventures in the Eternal City
+   tk p12   weavon p6     Introduction -> Beyond the Frontier
+   tk p14   weavon p7     Chapter 1: Character Creation -> Creating Your Character
+   tk p14   weavon p7     Chapter 1: Character Creation -> Step 1: Determine Background
+   tk p14   weavon p7     Chapter 1: Character Creation -> Step 2: Select a Character Archet
+   tk p14   weavon p7     Chapter 1: Character Creation -> Step 3: Choose a Career
+   tk p14   weavon p7     Chapter 1: Character Creation -> Step 6: Determine Status & Favors
+   … 11 more (see spike-notes/evidence/q5-page-map-diff.json)
+
+## procedure  (3 items matched in both)
+   tk p41   weavon p40    Using Favors
+   tk p96   weavon p97    The Order of a Tribal Assembly (117 BCE)
+   tk p97   weavon p99    The Night Clock: Bread and Heat
+
+## readaloud  (14 items matched in both)
+   tk p76   weavon p79    Before cock-crow, a hammering at the door. Yo
+   tk p76   weavon p79    The torches of the envoys' escort bob toward 
+   tk p77   weavon p79    Cicero yields the floor. A young Gaius Julius
+   tk p77   weavon p80    Sicily remembers. In a dim Syracusan portico 
+   tk p78   weavon p81    A magistrate's man finds you in the ash. “The
+   tk p78   weavon p80    The benches are packed; half of Rome has come
+   tk p78   weavon p81    You smell it before you see it — then the sky
+   tk p79   weavon p82    The storm has passed by the time you reach th
+   tk p81   weavon p84    The room is a storeroom behind the promagiste
+   tk p82   weavon p85    The villa sits above the lake on the slope of
+   tk p86   weavon p88    By the second hour the atrium of the house on
+   tk p89   weavon p92    The Curia doors stand open to the Forum, and 
    … 2 more (see spike-notes/evidence/q5-page-map-diff.json)
 
-## h2_banner  (1 items matched in both)
-   wp p5    weavon p2     Chapter 1: Character Creation -> Archetypes
-
-## procedure  (1 items matched in both)
-   wp p31   weavon p36    Using Favors
-
-## readaloud  (7 items matched in both)
-   wp p32   weavon p36    Before cock-crow, a hammering at the door. Yo
-   wp p32   weavon p37    The torches of the envoys' escort bob toward 
-   wp p33   weavon p37    Cicero yields the floor. A young Gaius Julius
-   wp p33   weavon p38    Sicily remembers. In a dim Syracusan portico 
-   wp p33   weavon p38    The benches are packed; half of Rome has come
-   wp p34   weavon p39    A magistrate's man finds you in the ash. “The
-   wp p34   weavon p39    You smell it before you see it — then the sky
-
-## sidebar  (7 items matched in both)
-   wp p5    weavon p2     A Note on Slavery and History
-   wp p7    weavon p3     Dialing the Supernatural
-   wp p7    weavon p4     The Edge of the World: Serica
-   wp p8    weavon p5     Archetype and Career Are Independent
-   wp p21   weavon p22    Siege Engines
-   wp p37   weavon p41    The Thin Empire
-   wp p42   weavon p46    The Pomerium: Rome's Sacred Line
+## sidebar  (3 items matched in both)
+   tk p9    weavon p3     A Brief Roman Timeline
+   tk p15   weavon p8     Archetype and Career Are Independent
+   tk p35   weavon p34    Siege Engines
 
 ## smallcaps_tags  (2 items matched in both)
-   wp p7    weavon p4     ['Mythic']
-   wp p37   weavon p41    ['Fated']
+   tk p76   weavon p79    ['Fated']
+   tk p83   weavon p86    ['Fated', 'Mythic']
 
-## statblock  (62 items matched in both)
-   wp p8    weavon p5     Equestrian
-   wp p8    weavon p5     Patrician
-   wp p8    weavon p6     Plebeian
-   wp p9    weavon p7     Barbarian
-   wp p9    weavon p6     Freedman
-   wp p9    weavon p6     Provincial
-   wp p9    weavon p7     Slave
-   wp p20   weavon p20    Liburnian (Light Galley)
-   wp p20   weavon p19    Racing Chariot (Biga / Quadriga)
-   wp p20   weavon p20    Travel Carriage & Ox-Cart (Raeda / Plaustrum)
-   wp p20   weavon p21    Trireme (War Galley)
-   wp p21   weavon p21    Merchantman (Corbita)
-   … 50 more (see spike-notes/evidence/q5-page-map-diff.json)
+## statblock  (88 items matched in both)
+   tk p15   weavon p8     Equestrian
+   tk p15   weavon p8     Patrician
+   tk p15   weavon p9     Plebeian
+   tk p16   weavon p10    Barbarian
+   tk p16   weavon p9     Freedman
+   tk p16   weavon p10    Provincial
+   tk p16   weavon p10    Slave
+   tk p34   weavon p32    Liburnian (Light Galley)
+   tk p34   weavon p31    Racing Chariot (Biga / Quadriga)
+   tk p34   weavon p32    Travel Carriage & Ox-Cart (Raeda / Plaustrum)
+   tk p34   weavon p33    Trireme (War Galley)
+   tk p35   weavon p33    Merchantman (Corbita)
+   … 76 more (see spike-notes/evidence/q5-page-map-diff.json)
 
-## table_fullwidth  (6 items matched in both)
-   wp p16   weavon p15    9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Pr
-   wp p17   weavon p16    6col x 8row | Armor / Shield / Soak / Def / Enc / HP / Price/Rarit
-   wp p28   weavon p31    3col x 6row | Starting Dignitas / Who / Dignitas
-   wp p29   weavon p32    3col x 10row | d10 / Desire (what they chase) / Fear (what they dr
-   wp p29   weavon p33    3col x 10row | d10 / Strength (what steadies them) / Flaw (what un
-   wp p29   weavon p33    4col x 4row | Audience / Size / Check difficulty / Strain threshol
+## table_fullwidth  (8 items matched in both)
+   tk p27   weavon p24    3col x 3row | Tier / Value / Scope / Examples
+   tk p30   weavon p27    6col x 8row | Armor / Shield / Soak / Def / Enc / HP / Price/Rarit
+   tk p30   weavon p27    9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Pr
+   tk p36   weavon p34    3col x 6row | Starting Dignitas / Who / Dignitas
+   tk p37   weavon p36    3col x 10row | d10 / Desire (what they chase) / Fear (what they dr
+   tk p37   weavon p36    3col x 10row | d10 / Strength (what steadies them) / Flaw (what un
+   tk p38   weavon p37    4col x 4row | Audience / Size / Check difficulty / Strain threshol
+   tk p95   weavon p97    3col x 6row | d6 / Called in for the bill / Called in against the 
 
 wrote spike-notes/evidence/q5-page-map-diff.json

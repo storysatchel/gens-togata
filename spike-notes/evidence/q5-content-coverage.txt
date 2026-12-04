@@ -1,0 +1,20 @@
+# Content-coverage sanity check: is anything silently dropped by the weavon projection?
+
+Gens Togata.pdf                    words=58672 chars=359124
+Gens Togata (weavon).pdf           words=57718 chars=355643
+
+# per-build probe hit counts from q5-page-map.txt (same content.yaml blocks located in each PDF)
+construct             takumi        weavon      located / total blocks
+------------------------------------------------------------------------
+dice_glyphs           56 on 29pp    58 on 28pp  first: p20 vs p15
+endnote_markers       27 on 17pp    25 on 18pp  first: p5 vs p2
+endnotes_block        2 on 2pp      2 on 2pp    first: p13 vs p6
+h1_chapter_opening    9 on 9pp      9 on 9pp    first: p5 vs p1
+h2_banner             23 on 14pp    23 on 15pp  first: p6 vs p1
+procedure             3 on 3pp      7 on 7pp    first: p41 vs p37
+readaloud             16 on 12pp    14 on 10pp  first: p76 vs p79
+sidebar               3 on 3pp      5 on 5pp    first: p9 vs p3
+smallcaps_tags        2 on 2pp      2 on 2pp    first: p76 vs p79
+statblock             89 on 38pp    88 on 43pp  first: p15 vs p8
+table_fullwidth       11 on 9pp     13 on 11pp  first: p24 vs p20
+

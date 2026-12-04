@@ -17,9 +17,11 @@ from collections import defaultdict
 from ruamel.yaml import YAML
 
 BUILDS = {
-    "weasyprint": {"pdf": "dist/Gens Togata.pdf", "body_start": 5},   # p1 cover, p2 legal, p3-4 TOC
+    # current main's shipping pipeline after the Takumi migration (d5b0de0)
+    "takumi": {"pdf": "dist/Gens Togata.pdf", "body_start": 5},   # p1 cover, p2 legal, p3-4 TOC
     "weavon": {"pdf": "dist/Gens Togata (weavon).pdf", "body_start": 1},  # no TOC, inline cover
 }
+PRIMARY = "takumi"
 OUT_JSON = "spike-notes/evidence/q5-page-map-diff.json"
 
 yaml = YAML(typ="safe")
@@ -164,7 +166,7 @@ def main():
         builds[name] = b
         maps[name] = collect(b)
 
-    keys = sorted(k for k in set(maps["weasyprint"]) | set(maps["weavon"])
+    keys = sorted(k for k in set(maps[PRIMARY]) | set(maps["weavon"])
                   if not k.startswith("_"))
     print("# Q5 — construct -> page map, both builds")
     print("# built by matching content.yaml prose probes against per-page pdftotext output")
@@ -172,10 +174,10 @@ def main():
     for name, b in builds.items():
         print(f"  {name:<12} {b.pdf}  ({b.n} pages, body starts p{b.body_start})")
     print()
-    print(f"{'construct':<22}{'weasyprint':<14}{'weavon':<12}{'located / total blocks'}")
+    print(f"{'construct':<22}{'takumi':<14}{'weavon':<12}{'located / total blocks'}")
     print("-" * 72)
     for k in keys:
-        a, c = maps["weasyprint"].get(k, []), maps["weavon"].get(k, [])
+        a, c = maps[PRIMARY].get(k, []), maps["weavon"].get(k, [])
         pa = sorted({x[0] for x in a})
         pc = sorted({x[0] for x in c})
         fa = f"{len(a)} on {len(pa)}pp"
@@ -189,7 +191,7 @@ def main():
     for name in BUILDS:
         tops = maps[name].get("_chapter_starts_page", [])
         mids = maps[name].get("_chapter_mid_page", [])
-        print(f"  {name:<12} {len(tops)}/{len(tops) + len(mids)} of the 14 chapter headings "
+        print(f"  {name:<12} {len(tops)}/{len(tops) + len(mids)} of the chapter headings "
               f"start their own page")
         for p, t in mids:
             print(f"      mid-page: p{p}  {t}")
@@ -199,16 +201,16 @@ def main():
     print("# Same item, where it lands in each build (first 12 per construct)")
     corr = {}
     for k in keys:
-        da = {x[1]: x[0] for x in maps["weasyprint"].get(k, [])}
+        da = {x[1]: x[0] for x in maps[PRIMARY].get(k, [])}
         dc = {x[1]: x[0] for x in maps["weavon"].get(k, [])}
         both = [lab for lab in da if lab in dc]
-        corr[k] = [{"item": lab, "weasyprint_page": da[lab], "weavon_page": dc[lab]}
+        corr[k] = [{"item": lab, "takumi_page": da[lab], "weavon_page": dc[lab]}
                    for lab in both]
         if not both:
             continue
         print(f"\n## {k}  ({len(both)} items matched in both)")
         for lab in both[:12]:
-            print(f"   wp p{da[lab]:<4} weavon p{dc[lab]:<4}  {lab[:66]}")
+            print(f"   tk p{da[lab]:<4} weavon p{dc[lab]:<4}  {lab[:66]}")
         if len(both) > 12:
             print(f"   … {len(both) - 12} more (see {OUT_JSON})")
 

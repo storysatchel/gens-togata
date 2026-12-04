@@ -1,0 +1,44 @@
+# Q2 — two-column body / full-width banners / breakout tables: the blocker
+# re-run on the rebased tree (base commit 01e18c2 / v0.20.20)
+
+## Repro 1 — the repo's own .cols CSS is ignored byte-for-byte
+$ cat cols.css
+    /* Minimal repro: the exact CSS the WeasyPrint path uses for the two-column body. */
+    .cols { column-count: 2; column-gap: 0.15in; }
+    h1.ch { column-span: all; }
+    h2 { column-span: all; }
+    table.gear { column-span: all; }
+
+$ weavon 01-introduction.md --pdf-engine=embedded --no-config -V papersize=5.5in,8.5in -o nocss.pdf
+$ weavon 01-introduction.md --pdf-engine=embedded --no-config -V papersize=5.5in,8.5in -c cols.css -o css.pdf
+$ md5sum nocss.pdf css.pdf
+    bdc2638003754838713e7375b225b7b5  nocss.pdf
+    bdc2638003754838713e7375b225b7b5  css.pdf
+    -> IDENTICAL: -c/--css has zero effect on the embedded PDF engine.
+
+## Repro 2 — Pandoc column divs stack vertically instead of setting side by side
+$ cat col.md
+    ::::: {.columns}
+    :::: {.column width="50%"}
+    LeftColumnProbe alpha beta gamma delta epsilon.
+    ::::
+    :::: {.column width="50%"}
+    RightColumnProbe alpha beta gamma delta epsilon.
+    ::::
+    :::::
+$ weavon col.md --pdf-engine=embedded -f markdown+fenced_divs --no-config -o col.pdf
+$ pdftotext -bbox col.pdf - | grep -E 'LeftColumnProbe|RightColumnProbe'
+        <word xMin="72.000000" yMin="72.825000" xMax="157.591000" yMax="85.101000">LeftColumnProbe</word>
+        <word xMin="72.000000" yMin="94.825000" xMax="164.917000" yMax="107.101000">RightColumnProbe</word>
+    -> same xMin, increasing yMin = stacked vertically, not two columns.
+
+## Consequence for the book design
+  There are no columns, so 'full-width H1/H2 banners' and 'tables breaking out
+  to full width' have nothing to break out of: every block is already full
+  measure.  Items 2 and the breakout half of the table requirement are therefore
+  moot rather than merely unimplemented.  Columns were NOT faked (no manually
+  balanced two-stream split, no two-cell table) — the prototype stopped here.
+
+## What the same page looks like in each build
+  spike-notes/evidence/img/sbs-body-twocol.png   (takumi p11 two-column | weavon p4 single)
+  spike-notes/evidence/img/sbs-table-9col.png    (takumi p30 breakout table | weavon p27)

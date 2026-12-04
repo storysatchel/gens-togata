@@ -1,72 +1,52 @@
 {
  "builds": {
-  "weasyprint": {
+  "takumi": {
    "pdf": "dist/Gens Togata.pdf",
-   "pages": 52
+   "pages": 113
   },
   "weavon": {
    "pdf": "dist/Gens Togata (weavon).pdf",
-   "pages": 56
+   "pages": 112
   }
  },
  "map": {
-  "weasyprint": {
+  "takumi": {
    "h1_chapter_opening": [
     [
      5,
      "Introduction"
     ],
     [
-     6,
-     "Setting Overview"
-    ],
-    [
-     8,
+     14,
      "Chapter 1: Character Creation"
     ],
     [
-     11,
-     "New Skills"
-    ],
-    [
-     13,
-     "New Talents"
-    ],
-    [
-     16,
-     "Chapter 2: Gear and Vehicles"
-    ],
-    [
-     22,
-     "Adversaries"
-    ],
-    [
      28,
-     "The Theater of Power"
-    ],
-    [
-     32,
-     "Starter Scenarios"
+     "Chapter 2: Equipment and Vehicles"
     ],
     [
      36,
-     "Running Imperial Rome"
+     "Chapter 3: The Theater of Power"
     ],
     [
-     39,
-     "A Gazetteer of the Roman World"
+     43,
+     "Chapter 4: The Roman World"
     ],
     [
-     46,
-     "Dramatis Personae"
+     56,
+     "Chapter 5: Adversaries"
     ],
     [
-     50,
-     "Common Terms"
+     69,
+     "Chapter 6: The Game Master"
     ],
     [
-     51,
-     "Appendix: Sources & Resources"
+     109,
+     "Appendix I: Lexicon"
+    ],
+    [
+     111,
+     "Appendix II: Sources & Resources"
     ]
    ],
    "_chapter_starts_page": [
@@ -75,576 +55,984 @@
      "Introduction"
     ],
     [
-     6,
-     "Setting Overview"
-    ],
-    [
-     8,
+     14,
      "Chapter 1: Character Creation"
     ],
     [
-     11,
-     "New Skills"
-    ],
-    [
-     13,
-     "New Talents"
-    ],
-    [
-     16,
-     "Chapter 2: Gear and Vehicles"
-    ],
-    [
-     22,
-     "Adversaries"
-    ],
-    [
      28,
-     "The Theater of Power"
-    ],
-    [
-     32,
-     "Starter Scenarios"
+     "Chapter 2: Equipment and Vehicles"
     ],
     [
      36,
-     "Running Imperial Rome"
+     "Chapter 3: The Theater of Power"
     ],
     [
-     39,
-     "A Gazetteer of the Roman World"
+     43,
+     "Chapter 4: The Roman World"
     ],
     [
-     46,
-     "Dramatis Personae"
+     56,
+     "Chapter 5: Adversaries"
     ],
     [
-     50,
-     "Common Terms"
+     69,
+     "Chapter 6: The Game Master"
     ],
     [
-     51,
-     "Appendix: Sources & Resources"
-    ]
-   ],
-   "sidebar": [
-    [
-     5,
-     "A Note on Slavery and History"
+     109,
+     "Appendix I: Lexicon"
     ],
     [
-     7,
-     "Dialing the Supernatural"
-    ],
-    [
-     7,
-     "The Edge of the World: Serica"
-    ],
-    [
-     8,
-     "Archetype and Career Are Independent"
-    ],
-    [
-     21,
-     "Siege Engines"
-    ],
-    [
-     37,
-     "The Thin Empire"
-    ],
-    [
-     42,
-     "The Pomerium: Rome's Sacred Line"
+     111,
+     "Appendix II: Sources & Resources"
     ]
    ],
    "endnote_markers": [
     [
-     6,
-     "1 marker(s): Birth set the baseline, not achievement."
+     5,
+     "1 marker(s): His friends were sad at being about to l"
     ],
     [
-     6,
-     "1 marker(s): Roman law did not pretend to treat every"
+     11,
+     "1 marker(s): *Clientela*, the relationship between pa"
     ],
     [
-     6,
-     "1 marker(s): The city of Rome held perhaps a million "
+     11,
+     "1 marker(s): Roman law regulated marriage, inheritanc"
     ],
     [
-     6,
-     "3 marker(s): Slaves were property, \u201clooked upon in la"
-    ]
-   ],
-   "smallcaps_tags": [
-    [
-     7,
-     "['Mythic']"
+     11,
+     "1 marker(s): The *paterfamilias*, the legally indepen"
     ],
     [
-     37,
-     "['Fated']"
-    ]
-   ],
-   "endnotes_block": [
+     11,
+     "2 marker(s): Rome's imperial population is uncertain:"
+    ],
     [
-     7,
-     "Setting Overview: 7 notes"
+     11,
+     "3 marker(s): Roman law treated enslaved people as pos"
+    ],
+    [
+     12,
+     "1 marker(s): Beyond the *limes*, the frontier zone, l"
+    ],
+    [
+     12,
+     "1 marker(s): Farther east, Roman writers associated *"
+    ],
+    [
+     12,
+     "1 marker(s): Public priesthoods honour Rome's gods an"
+    ],
+    [
+     79,
+     "1 marker(s): Rome and the Alban Hills, autumn, c. 90 "
+    ],
+    [
+     80,
+     "1 marker(s): **The informer.** At dusk on the second "
+    ],
+    [
+     81,
+     "2 marker(s): **What's going on:** Phileros has never "
+    ],
+    [
+     82,
+     "2 marker(s): **The Midpoint Turn (clock 4, or after t"
+    ],
+    [
+     82,
+     "2 marker(s): **What's going on:** run the hearing as "
+    ],
+    [
+     83,
+     "1 marker(s): In a [[Fated]] or [[Mythic]] Rome, the o"
+    ],
+    [
+     83,
+     "3 marker(s): **Endings.** *Testimony broken:* Callity"
+    ],
+    [
+     85,
+     "2 marker(s): Rome, the ninth of November, c. 103 CE \u2014"
+    ],
+    [
+     86,
+     "3 marker(s): **What's going on:** Varus took a great "
+    ],
+    [
+     86,
+     "3 marker(s): **Why run, and why now.** Trajan has rul"
+    ],
+    [
+     88,
+     "2 marker(s): **What's going on:** wagons may not be d"
+    ],
+    [
+     90,
+     "1 marker(s): **The motions.** Three *sententiae* are "
+    ],
+    [
+     92,
+     "1 marker(s): **The road to Portus.** Out over the riv"
+    ],
+    [
+     94,
+     "2 marker(s): Rome, spring of 117 BCE \u2014 a fictional ep"
+    ],
+    [
+     95,
+     "1 marker(s): **What's going on:** Plautius's veto is "
+    ],
+    [
+     97,
+     "3 marker(s): **What's going on:** two engines run all"
+    ],
+    [
+     102,
+     "1 marker(s): **Arguments both sides will reach for.**"
+    ],
+    [
+     102,
+     "2 marker(s): **Endings.** **A. The veto withdrawn.** "
     ]
    ],
    "h2_banner": [
     [
-     5,
-     "Chapter 1: Character Creation -> Archetypes"
+     6,
+     "Introduction -> Roleplaying in Imperial Rome"
+    ],
+    [
+     6,
+     "Introduction -> Setting Rules"
+    ],
+    [
+     6,
+     "Introduction -> Welcome to Gens Togata"
+    ],
+    [
+     7,
+     "Chapter 2: Equipment and Vehicles -> Social Instruments"
+    ],
+    [
+     7,
+     "Introduction -> What Rome Looked Like"
+    ],
+    [
+     12,
+     "Introduction -> Adventures in the Eternal City"
+    ],
+    [
+     12,
+     "Introduction -> Beyond the Frontier"
+    ],
+    [
+     14,
+     "Chapter 1: Character Creation -> Creating Your Character"
+    ],
+    [
+     14,
+     "Chapter 1: Character Creation -> Step 1: Determine Background"
+    ],
+    [
+     14,
+     "Chapter 1: Character Creation -> Step 2: Select a Character Archetype"
+    ],
+    [
+     14,
+     "Chapter 1: Character Creation -> Step 3: Choose a Career"
+    ],
+    [
+     14,
+     "Chapter 1: Character Creation -> Step 6: Determine Status & Favors"
+    ],
+    [
+     18,
+     "Chapter 1: Character Creation -> New Skills"
+    ],
+    [
+     19,
+     "Chapter 1: Character Creation -> New Talents"
+    ],
+    [
+     23,
+     "Chapter 1: Character Creation -> Factions & Roman Orders"
+    ],
+    [
+     28,
+     "Chapter 2: Equipment and Vehicles -> Acquiring Goods & Favor Economy"
+    ],
+    [
+     28,
+     "Chapter 2: Equipment and Vehicles -> The Economy of Rome"
+    ],
+    [
+     29,
+     "Chapter 2: Equipment and Vehicles -> Armor & Shields"
+    ],
+    [
+     30,
+     "Chapter 2: Equipment and Vehicles -> Arms & Armor of Quality"
+    ],
+    [
+     31,
+     "Chapter 2: Equipment and Vehicles -> Gear & Tools"
+    ],
+    [
+     34,
+     "Chapter 2: Equipment and Vehicles -> Beasts & Vehicles"
+    ],
+    [
+     36,
+     "Chapter 3: The Theater of Power -> The Arena of Status"
+    ],
+    [
+     76,
+     "Chapter 6: The Game Master -> Starter Scenarios"
+    ]
+   ],
+   "sidebar": [
+    [
+     9,
+     "A Brief Roman Timeline"
+    ],
+    [
+     15,
+     "Archetype and Career Are Independent"
+    ],
+    [
+     35,
+     "Siege Engines"
+    ]
+   ],
+   "endnotes_block": [
+    [
+     13,
+     "Introduction: 14 notes"
+    ],
+    [
+     104,
+     "Chapter 6: The Game Master: 54 notes"
     ]
    ],
    "statblock": [
     [
-     8,
+     15,
      "Equestrian"
     ],
     [
-     8,
+     15,
      "Patrician"
     ],
     [
-     8,
+     15,
      "Plebeian"
     ],
     [
-     9,
+     16,
      "Barbarian"
     ],
     [
-     9,
+     16,
      "Freedman"
     ],
     [
-     9,
+     16,
      "Provincial"
     ],
     [
-     9,
+     16,
      "Slave"
     ],
     [
-     20,
+     34,
      "Liburnian (Light Galley)"
     ],
     [
-     20,
+     34,
      "Racing Chariot (Biga / Quadriga)"
     ],
     [
-     20,
+     34,
      "Travel Carriage & Ox-Cart (Raeda / Plaustrum)"
     ],
     [
-     20,
+     34,
      "Trireme (War Galley)"
     ],
     [
-     21,
+     35,
      "Merchantman (Corbita)"
     ],
     [
-     21,
+     35,
      "Warhorse / Riding Horse"
     ],
     [
-     22,
-     "Auxiliary Archer"
-    ],
-    [
-     22,
-     "Centurion"
-    ],
-    [
-     22,
-     "Legionary"
-    ],
-    [
-     22,
-     "Praetorian Guardsman"
-    ],
-    [
-     22,
-     "Urban Cohort / Vigil (City Watch)"
-    ],
-    [
-     23,
-     "Gladiator (Murmillo)"
-    ],
-    [
-     23,
-     "Gladiator (Retiarius)"
-    ],
-    [
-     23,
-     "Lictor"
-    ],
-    [
-     23,
-     "Praetorian Prefect"
-    ],
-    [
-     23,
-     "Senator / Patrician"
-    ],
-    [
-     24,
-     "Bandit / Latro"
-    ],
-    [
-     24,
-     "Barbarian Warrior"
-    ],
-    [
-     24,
-     "Lanista / Crime Boss"
-    ],
-    [
-     24,
-     "Parthian Cataphract"
-    ],
-    [
-     24,
-     "Pirate"
-    ],
-    [
-     24,
-     "Street Tough / Collegia Thug"
-    ],
-    [
-     25,
-     "Barbarian Warlord"
-    ],
-    [
-     25,
-     "Bear / Aurochs"
-    ],
-    [
-     25,
-     "Druid / Eastern Mystic"
-    ],
-    [
-     25,
-     "Lion"
-    ],
-    [
-     25,
-     "War Elephant"
-    ],
-    [
-     26,
-     "Delator (Informer)"
-    ],
-    [
-     26,
-     "Matrona (The Grande Dame)"
-    ],
-    [
-     26,
-     "Popularis Tribune (Demagogue)"
-    ],
-    [
-     26,
-     "Stoic Philosopher (Advisor)"
-    ],
-    [
-     27,
-     "Epicurean Philosopher (Advisor)"
-    ],
-    [
-     27,
-     "Vestal Virgin"
-    ],
-    [
-     33,
-     "Lucius Sergius Catilina"
-    ],
-    [
-     34,
-     "Gaius Verres"
-    ],
-    [
-     39,
+     44,
      "Caecilia Attica"
     ],
     [
-     40,
+     44,
      "Hyacinthus"
     ],
     [
-     40,
+     45,
+     "Cornelia"
+    ],
+    [
+     46,
+     "Gaius Vibidius"
+    ],
+    [
+     46,
      "Rufio Scaeva"
     ],
     [
-     41,
+     47,
      "Hermogenes"
     ],
     [
-     41,
-     "Tha\u00efs of the Iseum"
-    ],
-    [
-     41,
+     47,
      "Verax the Thracian"
     ],
     [
-     42,
-     "Eutyches the Green"
-    ],
-    [
-     42,
-     "Fortunata"
-    ],
-    [
-     43,
-     "Zenon of Alexandria"
-    ],
-    [
-     44,
-     "Esico"
-    ],
-    [
-     44,
-     "Lucius Petronius"
-    ],
-    [
-     44,
-     "Zabdibel of Palmyra"
-    ],
-    [
-     46,
-     "Marcus Porcius Cato (the Younger)"
-    ],
-    [
-     46,
-     "Marcus Tullius Cicero"
-    ],
-    [
-     47,
-     "Gaius Julius Caesar"
-    ],
-    [
-     47,
-     "Gnaeus Pompeius Magnus"
-    ],
-    [
      48,
-     "Gaius Marius"
-    ],
-    [
-     48,
-     "Lucius Cornelius Sulla"
-    ],
-    [
-     48,
-     "Marcus Antonius (Mark Antony)"
+     "Lucius Calpurnius"
     ],
     [
      49,
+     "Tha\u00efs of the Iseum"
+    ],
+    [
+     49,
+     "Tiberius Iunius"
+    ],
+    [
+     50,
+     "Eutyches the Green"
+    ],
+    [
+     51,
+     "Fortunata"
+    ],
+    [
+     52,
+     "Esico"
+    ],
+    [
+     52,
+     "Lucius Petronius"
+    ],
+    [
+     53,
+     "Zabdibel of Palmyra"
+    ],
+    [
+     53,
+     "Zenon of Alexandria"
+    ],
+    [
+     56,
+     "Plebeian Artisan / Laborer"
+    ],
+    [
+     56,
+     "Stoic Philosopher (Advisor)"
+    ],
+    [
+     57,
+     "Epicurean Philosopher (Advisor)"
+    ],
+    [
+     57,
+     "Matrona (The Grande Dame)"
+    ],
+    [
+     57,
+     "Sicarius (Alley Assassin)"
+    ],
+    [
+     57,
+     "Street Tough / Collegia Thug"
+    ],
+    [
+     58,
+     "Bandit / Latro"
+    ],
+    [
+     58,
+     "Delator (Informer)"
+    ],
+    [
+     58,
+     "Pirate"
+    ],
+    [
+     58,
+     "Syndicate Factor"
+    ],
+    [
+     59,
+     "Bestiarius (Beast Hunter)"
+    ],
+    [
+     59,
+     "Gladiator (Murmillo)"
+    ],
+    [
+     59,
+     "Gladiator (Retiarius)"
+    ],
+    [
+     59,
+     "Lanista / Crime Boss"
+    ],
+    [
+     60,
+     "Auxiliary Archer"
+    ],
+    [
+     60,
+     "Centurion"
+    ],
+    [
+     60,
+     "Circus Faction Agent"
+    ],
+    [
+     60,
+     "Legionary"
+    ],
+    [
+     60,
+     "Urban Cohort / Vigil (City Watch)"
+    ],
+    [
+     61,
+     "Lictor"
+    ],
+    [
+     61,
+     "Praetorian Guardsman"
+    ],
+    [
+     61,
+     "Praetorian Prefect"
+    ],
+    [
+     61,
+     "Senator / Patrician"
+    ],
+    [
+     62,
+     "Mithraic Pater"
+    ],
+    [
+     62,
+     "Popularis Tribune (Demagogue)"
+    ],
+    [
+     62,
+     "Provincial Governor (Praetor)"
+    ],
+    [
+     62,
+     "Vestal Virgin"
+    ],
+    [
+     63,
+     "Barbarian Warlord"
+    ],
+    [
+     63,
+     "Barbarian Warrior"
+    ],
+    [
+     63,
+     "Dacian Falx-Wielder"
+    ],
+    [
+     63,
+     "Parthian Cataphract"
+    ],
+    [
+     64,
+     "Bear / Aurochs"
+    ],
+    [
+     64,
+     "Druid / Eastern Mystic"
+    ],
+    [
+     64,
+     "Hunting Mastiff / War Dog"
+    ],
+    [
+     64,
+     "Lion"
+    ],
+    [
+     64,
+     "War Elephant"
+    ],
+    [
+     65,
+     "Gaius Julius Caesar"
+    ],
+    [
+     65,
+     "Nemean Beast (Mythic Lion / Calydonian Boar)"
+    ],
+    [
+     66,
+     "Gnaeus Pompeius Magnus"
+    ],
+    [
+     66,
+     "Marcus Porcius Cato (the Younger)"
+    ],
+    [
+     66,
+     "Marcus Tullius Cicero"
+    ],
+    [
+     66,
+     "Publius Clodius Pulcher"
+    ],
+    [
+     67,
+     "Gaius Marius"
+    ],
+    [
+     67,
+     "Lucius Cornelius Sulla"
+    ],
+    [
+     67,
+     "Marcus Antonius (Mark Antony)"
+    ],
+    [
+     68,
      "Imperator Caesar Augustus"
+    ],
+    [
+     77,
+     "Lucius Sergius Catilina"
+    ],
+    [
+     78,
+     "Gaius Verres"
+    ],
+    [
+     83,
+     "Gaius Turpilius Naso"
+    ],
+    [
+     84,
+     "Numisia Procula"
+    ],
+    [
+     84,
+     "Phileros"
+    ],
+    [
+     85,
+     "Aulus Didius Pollio"
+    ],
+    [
+     92,
+     "Publius Caesellius Varus"
+    ],
+    [
+     93,
+     "Aulus Fadius Crispinus"
+    ],
+    [
+     93,
+     "Publius Caesellius Eutychus"
+    ],
+    [
+     94,
+     "Theochrestos son of Philon"
+    ],
+    [
+     102,
+     "Aulus Plautius Venno"
+    ],
+    [
+     103,
+     "Gaius Titinius Calvus"
+    ],
+    [
+     103,
+     "Marcus Veturius Philo"
+    ],
+    [
+     104,
+     "Gnaeus Otacilius Eros"
     ]
    ],
    "dice_glyphs": [
     [
-     13,
+     20,
      "1 token(s): ['advantage']"
     ],
     [
-     14,
-     "1 token(s): ['triumph']"
-    ],
-    [
-     14,
-     "2 token(s): ['boost boost', 'boost']"
-    ],
-    [
-     14,
+     21,
      "2 token(s): ['boost boost', 'setback']"
     ],
     [
-     14,
+     21,
      "2 token(s): ['success', 'boost']"
     ],
     [
-     14,
+     21,
      "3 token(s): ['advantage advantage', 'boost', 'setback']"
     ],
     [
-     14,
+     21,
      "3 token(s): ['success', 'advantage', 'boost']"
     ],
     [
-     15,
-     "1 token(s): ['boost']"
-    ],
-    [
-     17,
-     "1 token(s): ['advantage']"
-    ],
-    [
-     17,
-     "1 token(s): ['boost']"
-    ],
-    [
-     17,
-     "1 token(s): ['difficulty difficulty difficulty']"
-    ],
-    [
-     17,
-     "2 token(s): ['boost', 'difficulty difficulty difficulty difficulty']"
-    ],
-    [
-     17,
-     "2 token(s): ['boost', 'setback']"
-    ],
-    [
-     18,
-     "1 token(s): ['boost']"
-    ],
-    [
-     18,
-     "1 token(s): ['difficulty difficulty difficulty']"
-    ],
-    [
-     18,
-     "1 token(s): ['difficulty difficulty']"
-    ],
-    [
-     18,
-     "1 token(s): ['setback setback']"
-    ],
-    [
-     18,
-     "1 token(s): ['setback']"
-    ],
-    [
-     18,
-     "2 token(s): ['boost', 'boost boost']"
-    ],
-    [
-     18,
-     "2 token(s): ['difficulty difficulty', 'setback']"
-    ],
-    [
-     19,
+     22,
      "1 token(s): ['boost boost']"
     ],
     [
-     19,
+     22,
      "1 token(s): ['boost']"
     ],
     [
-     19,
-     "3 token(s): ['boost', 'boost boost boost', 'despair']"
+     22,
+     "1 token(s): ['triumph']"
+    ],
+    [
+     22,
+     "2 token(s): ['boost boost', 'boost']"
+    ],
+    [
+     24,
+     "2 token(s): ['boost', 'setback']"
+    ],
+    [
+     25,
+     "2 token(s): ['boost', 'setback']"
+    ],
+    [
+     26,
+     "2 token(s): ['boost', 'setback']"
+    ],
+    [
+     27,
+     "2 token(s): ['boost', 'setback']"
     ],
     [
      28,
-     "4 token(s): ['advantage', 'triumph', 'threat', 'despair']"
+     "3 token(s): ['difficulty difficulty', 'difficulty difficulty difficulty', 'despair']"
     ],
     [
-     28,
-     "7 token(s): ['boost', 'boost boost', 'setback', 'setback setback']"
-    ],
-    [
-     29,
+     30,
      "1 token(s): ['advantage']"
     ],
     [
-     30,
-     "2 token(s): ['boost boost', 'setback']"
-    ],
-    [
-     30,
-     "7 token(s): ['boost', 'boost', 'success', 'advantage']"
+     31,
+     "1 token(s): ['boost']"
     ],
     [
      31,
-     "2 token(s): ['advantage advantage advantage', 'boost boost']"
+     "1 token(s): ['difficulty difficulty difficulty']"
     ],
     [
      31,
-     "3 token(s): ['boost', 'triumph', 'despair']"
+     "1 token(s): ['setback setback']"
+    ],
+    [
+     31,
+     "1 token(s): ['setback']"
+    ],
+    [
+     31,
+     "2 token(s): ['boost', 'difficulty difficulty difficulty difficulty']"
+    ],
+    [
+     31,
+     "2 token(s): ['boost', 'setback']"
+    ],
+    [
+     31,
+     "2 token(s): ['difficulty difficulty', 'setback']"
+    ],
+    [
+     32,
+     "1 token(s): ['boost boost']"
+    ],
+    [
+     32,
+     "1 token(s): ['boost']"
+    ],
+    [
+     32,
+     "1 token(s): ['difficulty difficulty']"
+    ],
+    [
+     32,
+     "1 token(s): ['setback setback']"
+    ],
+    [
+     32,
+     "1 token(s): ['setback']"
+    ],
+    [
+     32,
+     "2 token(s): ['boost', 'boost boost']"
     ],
     [
      33,
+     "3 token(s): ['boost', 'boost boost boost', 'despair']"
+    ],
+    [
+     36,
+     "4 token(s): ['advantage', 'triumph', 'threat', 'despair']"
+    ],
+    [
+     37,
+     "7 token(s): ['boost', 'boost boost', 'setback', 'setback setback']"
+    ],
+    [
+     38,
+     "1 token(s): ['advantage']"
+    ],
+    [
+     38,
+     "2 token(s): ['boost boost', 'setback']"
+    ],
+    [
+     38,
+     "7 token(s): ['boost', 'boost', 'success', 'advantage']"
+    ],
+    [
+     39,
+     "2 token(s): ['setback', 'setback']"
+    ],
+    [
+     40,
+     "2 token(s): ['advantage advantage advantage', 'boost boost']"
+    ],
+    [
+     40,
+     "2 token(s): ['triumph', 'despair']"
+    ],
+    [
+     77,
      "2 token(s): ['advantage', 'setback']"
     ],
     [
-     34,
+     78,
      "1 token(s): ['triumph']"
     ],
     [
-     37,
-     "1 token(s): ['triumph']"
+     80,
+     "2 token(s): ['despair', 'setback']"
     ],
     [
-     37,
-     "4 token(s): ['advantage', 'threat', 'advantage', 'threat']"
+     80,
+     "7 token(s): ['difficulty difficulty', 'advantage advantage', 'difficulty difficulty difficulty', 'difficulty difficulty']"
+    ],
+    [
+     81,
+     "1 token(s): ['boost']"
+    ],
+    [
+     81,
+     "7 token(s): ['difficulty difficulty difficulty', 'difficulty difficulty difficulty difficulty', 'difficulty difficulty', 'difficulty difficulty']"
+    ],
+    [
+     82,
+     "1 token(s): ['difficulty difficulty difficulty difficulty']"
+    ],
+    [
+     82,
+     "5 token(s): ['boost boost', 'setback', 'boost', 'success']"
+    ],
+    [
+     82,
+     "5 token(s): ['setback', 'triumph', 'difficulty difficulty difficulty difficulty', 'boost boost']"
+    ],
+    [
+     88,
+     "1 token(s): ['boost']"
+    ],
+    [
+     88,
+     "2 token(s): ['difficulty', 'despair']"
+    ],
+    [
+     89,
+     "2 token(s): ['boost', 'boost boost']"
+    ],
+    [
+     89,
+     "2 token(s): ['setback', 'despair']"
+    ],
+    [
+     89,
+     "3 token(s): ['difficulty difficulty', 'difficulty difficulty difficulty', 'difficulty difficulty difficulty']"
+    ],
+    [
+     92,
+     "4 token(s): ['difficulty difficulty', 'difficulty difficulty difficulty', 'boost', 'difficulty difficulty difficulty']"
+    ],
+    [
+     96,
+     "2 token(s): ['difficulty difficulty', 'despair']"
+    ],
+    [
+     97,
+     "2 token(s): ['setback', 'boost boost']"
+    ],
+    [
+     98,
+     "2 token(s): ['setback', 'despair']"
+    ],
+    [
+     102,
+     "1 token(s): ['difficulty difficulty difficulty']"
     ]
    ],
    "table_fullwidth": [
     [
-     16,
-     "9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Price/Rarit"
+     24,
+     "3col x 3row | Tier / Value / Scope / Examples"
     ],
     [
-     17,
+     25,
+     "3col x 3row | Tier / Value / Scope / Examples"
+    ],
+    [
+     26,
+     "3col x 3row | Tier / Value / Scope / Examples"
+    ],
+    [
+     27,
+     "3col x 3row | Tier / Value / Scope / Examples"
+    ],
+    [
+     30,
      "6col x 8row | Armor / Shield / Soak / Def / Enc / HP / Price/Rarity"
     ],
     [
-     28,
+     30,
+     "9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Price/Rarit"
+    ],
+    [
+     36,
      "3col x 6row | Starting Dignitas / Who / Dignitas"
     ],
     [
-     29,
+     37,
      "3col x 10row | d10 / Desire (what they chase) / Fear (what they dread)"
     ],
     [
-     29,
+     37,
      "3col x 10row | d10 / Strength (what steadies them) / Flaw (what undoes them"
     ],
     [
-     29,
+     38,
      "4col x 4row | Audience / Size / Check difficulty / Strain threshold"
+    ],
+    [
+     95,
+     "3col x 6row | d6 / Called in for the bill / Called in against the bill"
     ]
    ],
    "procedure": [
     [
-     31,
+     41,
      "Using Favors"
+    ],
+    [
+     96,
+     "The Order of a Tribal Assembly (117 BCE)"
+    ],
+    [
+     97,
+     "The Night Clock: Bread and Heat"
     ]
    ],
    "readaloud": [
     [
-     32,
+     76,
      "Before cock-crow, a hammering at the door. Yo"
     ],
     [
-     32,
+     76,
      "The torches of the envoys' escort bob toward "
     ],
     [
-     33,
+     77,
      "Cicero yields the floor. A young Gaius Julius"
     ],
     [
-     33,
+     77,
      "Sicily remembers. In a dim Syracusan portico "
     ],
     [
-     33,
-     "The benches are packed; half of Rome has come"
-    ],
-    [
-     34,
+     78,
      "A magistrate's man finds you in the ash. \u201cThe"
     ],
     [
-     34,
+     78,
+     "The benches are packed; half of Rome has come"
+    ],
+    [
+     78,
      "You smell it before you see it \u2014 then the sky"
+    ],
+    [
+     79,
+     "The storm has passed by the time you reach th"
+    ],
+    [
+     81,
+     "The room is a storeroom behind the promagiste"
+    ],
+    [
+     82,
+     "The villa sits above the lake on the slope of"
+    ],
+    [
+     86,
+     "By the second hour the atrium of the house on"
+    ],
+    [
+     88,
+     "Rome's carts move at night. From dusk the str"
+    ],
+    [
+     89,
+     "The Curia doors stand open to the Forum, and "
+    ],
+    [
+     95,
+     "The Comitium is a ring of stone steps below t"
+    ],
+    [
+     97,
+     "The Forum after dark belongs to the countryme"
+    ],
+    [
+     99,
+     "The sky is grey over the Esquiline when the r"
+    ]
+   ],
+   "smallcaps_tags": [
+    [
+     76,
+     "['Fated']"
+    ],
+    [
+     83,
+     "['Fated', 'Mythic']"
     ]
    ]
   },
@@ -655,56 +1043,36 @@
      "Introduction"
     ],
     [
-     2,
-     "Setting Overview"
-    ],
-    [
-     5,
+     7,
      "Chapter 1: Character Creation"
     ],
     [
-     9,
-     "New Skills"
+     24,
+     "Chapter 2: Equipment and Vehicles"
     ],
     [
-     10,
-     "New Talents"
+     34,
+     "Chapter 3: The Theater of Power"
     ],
     [
-     14,
-     "Chapter 2: Gear and Vehicles"
+     41,
+     "Chapter 4: The Roman World"
     ],
     [
-     22,
-     "Adversaries"
+     55,
+     "Chapter 5: Adversaries"
     ],
     [
-     31,
-     "The Theater of Power"
+     71,
+     "Chapter 6: The Game Master"
     ],
     [
-     36,
-     "Starter Scenarios"
+     108,
+     "Appendix I: Lexicon"
     ],
     [
-     40,
-     "Running Imperial Rome"
-    ],
-    [
-     42,
-     "A Gazetteer of the Roman World"
-    ],
-    [
-     49,
-     "Dramatis Personae"
-    ],
-    [
-     53,
-     "Common Terms"
-    ],
-    [
-     54,
-     "Appendix: Sources & Resources"
+     110,
+     "Appendix II: Sources & Resources"
     ]
    ],
    "_chapter_mid_page": [
@@ -713,614 +1081,1006 @@
      "Introduction"
     ],
     [
-     2,
-     "Setting Overview"
+     7,
+     "Chapter 1: Character Creation"
     ],
     [
-     9,
-     "New Skills"
+     24,
+     "Chapter 2: Equipment and Vehicles"
     ],
     [
-     10,
-     "New Talents"
+     34,
+     "Chapter 3: The Theater of Power"
     ],
     [
-     14,
-     "Chapter 2: Gear and Vehicles"
+     55,
+     "Chapter 5: Adversaries"
     ],
     [
-     22,
-     "Adversaries"
+     71,
+     "Chapter 6: The Game Master"
     ],
     [
-     31,
-     "The Theater of Power"
-    ],
-    [
-     36,
-     "Starter Scenarios"
-    ],
-    [
-     40,
-     "Running Imperial Rome"
-    ],
-    [
-     42,
-     "A Gazetteer of the Roman World"
-    ],
-    [
-     49,
-     "Dramatis Personae"
-    ],
-    [
-     53,
-     "Common Terms"
-    ],
-    [
-     54,
-     "Appendix: Sources & Resources"
-    ]
-   ],
-   "sidebar": [
-    [
-     2,
-     "A Note on Slavery and History"
-    ],
-    [
-     3,
-     "Dialing the Supernatural"
-    ],
-    [
-     4,
-     "The Edge of the World: Serica"
-    ],
-    [
-     5,
-     "Archetype and Career Are Independent"
-    ],
-    [
-     9,
-     "Status, Not Species"
-    ],
-    [
-     10,
-     "Reading Omens (Fated / Mythic Rome)"
-    ],
-    [
-     10,
-     "Using Knowledge (Law) in a Trial"
-    ],
-    [
-     22,
-     "Siege Engines"
-    ],
-    [
-     41,
-     "The Thin Empire"
-    ],
-    [
-     46,
-     "The Pomerium: Rome's Sacred Line"
+     108,
+     "Appendix I: Lexicon"
     ]
    ],
    "endnote_markers": [
     [
      2,
-     "1 marker(s): Birth set the baseline, not achievement."
+     "1 marker(s): His friends were sad at being about to l"
     ],
-    [
-     2,
-     "3 marker(s): Slaves were property, \u201clooked upon in la"
-    ],
-    [
-     3,
-     "1 marker(s): Roman law did not pretend to treat every"
-    ],
-    [
-     3,
-     "1 marker(s): Roman society was tied together, top to "
-    ],
-    [
-     3,
-     "1 marker(s): The city of Rome held perhaps a million "
-    ]
-   ],
-   "smallcaps_tags": [
     [
      4,
-     "['Mythic']"
+     "1 marker(s): *Clientela*, the relationship between pa"
     ],
-    [
-     37,
-     "['Fated']"
-    ],
-    [
-     41,
-     "['Fated']"
-    ]
-   ],
-   "endnotes_block": [
     [
      4,
-     "Setting Overview: 7 notes"
-    ]
-   ],
-   "_chapter_starts_page": [
+     "1 marker(s): The *paterfamilias*, the legally indepen"
+    ],
+    [
+     4,
+     "3 marker(s): Roman law treated enslaved people as pos"
+    ],
     [
      5,
-     "Chapter 1: Character Creation"
+     "1 marker(s): Public priesthoods honour Rome's gods an"
+    ],
+    [
+     5,
+     "1 marker(s): Roman roads carried armies, traders, and"
+    ],
+    [
+     5,
+     "2 marker(s): Rome's imperial population is uncertain:"
+    ],
+    [
+     6,
+     "1 marker(s): Beyond the *limes*, the frontier zone, l"
+    ],
+    [
+     6,
+     "1 marker(s): Farther east, Roman writers associated *"
+    ],
+    [
+     82,
+     "1 marker(s): Rome and the Alban Hills, autumn, c. 90 "
+    ],
+    [
+     83,
+     "1 marker(s): **The informer.** At dusk on the second "
+    ],
+    [
+     84,
+     "2 marker(s): **What's going on:** Phileros has never "
+    ],
+    [
+     85,
+     "2 marker(s): **What's going on:** run the hearing as "
+    ],
+    [
+     85,
+     "3 marker(s): **Endings.** *Testimony broken:* Callity"
+    ],
+    [
+     86,
+     "1 marker(s): In a [[Fated]] or [[Mythic]] Rome, the o"
+    ],
+    [
+     88,
+     "2 marker(s): Rome, the ninth of November, c. 103 CE \u2014"
+    ],
+    [
+     89,
+     "3 marker(s): **What's going on:** Varus took a great "
+    ],
+    [
+     89,
+     "3 marker(s): **Why run, and why now.** Trajan has rul"
+    ],
+    [
+     91,
+     "2 marker(s): **What's going on:** wagons may not be d"
+    ],
+    [
+     92,
+     "1 marker(s): **The motions.** Three *sententiae* are "
+    ],
+    [
+     93,
+     "1 marker(s): **The road to Portus.** Out over the riv"
+    ],
+    [
+     96,
+     "2 marker(s): Rome, spring of 117 BCE \u2014 a fictional ep"
+    ],
+    [
+     97,
+     "1 marker(s): **What's going on:** Plautius's veto is "
+    ],
+    [
+     99,
+     "3 marker(s): **What's going on:** two engines run all"
+    ],
+    [
+     101,
+     "1 marker(s): **Arguments both sides will reach for.**"
     ]
    ],
    "h2_banner": [
     [
+     1,
+     "Introduction -> Roleplaying in Imperial Rome"
+    ],
+    [
      2,
-     "Chapter 1: Character Creation -> Archetypes"
+     "Introduction -> Welcome to Gens Togata"
+    ],
+    [
+     3,
+     "Chapter 2: Equipment and Vehicles -> Social Instruments"
+    ],
+    [
+     3,
+     "Introduction -> Setting Rules"
+    ],
+    [
+     3,
+     "Introduction -> What Rome Looked Like"
+    ],
+    [
+     5,
+     "Introduction -> Adventures in the Eternal City"
+    ],
+    [
+     6,
+     "Introduction -> Beyond the Frontier"
+    ],
+    [
+     7,
+     "Chapter 1: Character Creation -> Creating Your Character"
+    ],
+    [
+     7,
+     "Chapter 1: Character Creation -> Step 1: Determine Background"
+    ],
+    [
+     7,
+     "Chapter 1: Character Creation -> Step 2: Select a Character Archetype"
+    ],
+    [
+     7,
+     "Chapter 1: Character Creation -> Step 3: Choose a Career"
+    ],
+    [
+     7,
+     "Chapter 1: Character Creation -> Step 6: Determine Status & Favors"
+    ],
+    [
+     13,
+     "Chapter 1: Character Creation -> New Skills"
+    ],
+    [
+     14,
+     "Chapter 1: Character Creation -> New Talents"
+    ],
+    [
+     19,
+     "Chapter 1: Character Creation -> Factions & Roman Orders"
+    ],
+    [
+     24,
+     "Chapter 2: Equipment and Vehicles -> Acquiring Goods & Favor Economy"
+    ],
+    [
+     24,
+     "Chapter 2: Equipment and Vehicles -> The Economy of Rome"
+    ],
+    [
+     26,
+     "Chapter 2: Equipment and Vehicles -> Armor & Shields"
+    ],
+    [
+     28,
+     "Chapter 2: Equipment and Vehicles -> Arms & Armor of Quality"
+    ],
+    [
+     28,
+     "Chapter 2: Equipment and Vehicles -> Gear & Tools"
+    ],
+    [
+     31,
+     "Chapter 2: Equipment and Vehicles -> Beasts & Vehicles"
+    ],
+    [
+     34,
+     "Chapter 3: The Theater of Power -> The Arena of Status"
+    ],
+    [
+     78,
+     "Chapter 6: The Game Master -> Starter Scenarios"
+    ]
+   ],
+   "sidebar": [
+    [
+     3,
+     "A Brief Roman Timeline"
+    ],
+    [
+     8,
+     "Archetype and Career Are Independent"
+    ],
+    [
+     13,
+     "Status, Not Species"
+    ],
+    [
+     14,
+     "Reading Omens (Fated / Mythic Rome)"
+    ],
+    [
+     34,
+     "Siege Engines"
+    ]
+   ],
+   "endnotes_block": [
+    [
+     6,
+     "Introduction: 14 notes"
+    ],
+    [
+     104,
+     "Chapter 6: The Game Master: 54 notes"
     ]
    ],
    "statblock": [
     [
-     5,
+     8,
      "Equestrian"
     ],
     [
-     5,
+     8,
      "Patrician"
     ],
     [
-     6,
+     9,
      "Freedman"
     ],
     [
-     6,
+     9,
      "Plebeian"
     ],
     [
-     6,
-     "Provincial"
-    ],
-    [
-     7,
+     10,
      "Barbarian"
     ],
     [
-     7,
+     10,
+     "Provincial"
+    ],
+    [
+     10,
      "Slave"
     ],
     [
-     19,
+     31,
      "Racing Chariot (Biga / Quadriga)"
     ],
     [
-     20,
+     32,
      "Liburnian (Light Galley)"
     ],
     [
-     20,
+     32,
      "Travel Carriage & Ox-Cart (Raeda / Plaustrum)"
     ],
     [
-     21,
+     33,
      "Merchantman (Corbita)"
     ],
     [
-     21,
+     33,
      "Trireme (War Galley)"
     ],
     [
-     22,
-     "Auxiliary Archer"
-    ],
-    [
-     22,
-     "Legionary"
-    ],
-    [
-     22,
+     34,
      "Warhorse / Riding Horse"
     ],
     [
-     23,
-     "Centurion"
-    ],
-    [
-     23,
-     "Praetorian Guardsman"
-    ],
-    [
-     23,
-     "Urban Cohort / Vigil (City Watch)"
-    ],
-    [
-     24,
-     "Lictor"
-    ],
-    [
-     24,
-     "Praetorian Prefect"
-    ],
-    [
-     24,
-     "Senator / Patrician"
-    ],
-    [
-     25,
-     "Gladiator (Murmillo)"
-    ],
-    [
-     25,
-     "Gladiator (Retiarius)"
-    ],
-    [
-     25,
-     "Lanista / Crime Boss"
-    ],
-    [
-     25,
-     "Street Tough / Collegia Thug"
-    ],
-    [
-     26,
-     "Bandit / Latro"
-    ],
-    [
-     26,
-     "Barbarian Warrior"
-    ],
-    [
-     26,
-     "Parthian Cataphract"
-    ],
-    [
-     26,
-     "Pirate"
-    ],
-    [
-     27,
-     "Barbarian Warlord"
-    ],
-    [
-     27,
-     "Druid / Eastern Mystic"
-    ],
-    [
-     27,
-     "Lion"
-    ],
-    [
-     28,
-     "Bear / Aurochs"
-    ],
-    [
-     28,
-     "Delator (Informer)"
-    ],
-    [
-     28,
-     "War Elephant"
-    ],
-    [
-     29,
-     "Matrona (The Grande Dame)"
-    ],
-    [
-     29,
-     "Popularis Tribune (Demagogue)"
-    ],
-    [
-     29,
-     "Stoic Philosopher (Advisor)"
-    ],
-    [
-     30,
-     "Epicurean Philosopher (Advisor)"
-    ],
-    [
-     30,
-     "Vestal Virgin"
-    ],
-    [
-     37,
-     "Lucius Sergius Catilina"
-    ],
-    [
-     38,
-     "Gaius Verres"
-    ],
-    [
-     43,
+     42,
      "Caecilia Attica"
     ],
     [
-     43,
+     42,
      "Hyacinthus"
+    ],
+    [
+     43,
+     "Cornelia"
     ],
     [
      44,
      "Rufio Scaeva"
     ],
     [
-     44,
-     "Verax the Thracian"
-    ],
-    [
      45,
-     "Hermogenes"
-    ],
-    [
-     45,
-     "Tha\u00efs of the Iseum"
+     "Gaius Vibidius"
     ],
     [
      46,
-     "Eutyches the Green"
+     "Hermogenes"
+    ],
+    [
+     46,
+     "Verax the Thracian"
     ],
     [
      47,
-     "Fortunata"
+     "Lucius Calpurnius"
     ],
     [
      48,
-     "Esico"
+     "Tha\u00efs of the Iseum"
     ],
     [
      48,
-     "Zabdibel of Palmyra"
-    ],
-    [
-     48,
-     "Zenon of Alexandria"
+     "Tiberius Iunius"
     ],
     [
      49,
-     "Lucius Petronius"
+     "Eutyches the Green"
     ],
     [
      50,
+     "Fortunata"
+    ],
+    [
+     51,
+     "Esico"
+    ],
+    [
+     52,
+     "Zabdibel of Palmyra"
+    ],
+    [
+     53,
+     "Zenon of Alexandria"
+    ],
+    [
+     56,
+     "Epicurean Philosopher (Advisor)"
+    ],
+    [
+     56,
+     "Plebeian Artisan / Laborer"
+    ],
+    [
+     56,
+     "Stoic Philosopher (Advisor)"
+    ],
+    [
+     57,
+     "Matrona (The Grande Dame)"
+    ],
+    [
+     57,
+     "Sicarius (Alley Assassin)"
+    ],
+    [
+     57,
+     "Street Tough / Collegia Thug"
+    ],
+    [
+     58,
+     "Bandit / Latro"
+    ],
+    [
+     58,
+     "Delator (Informer)"
+    ],
+    [
+     58,
+     "Pirate"
+    ],
+    [
+     58,
+     "Syndicate Factor"
+    ],
+    [
+     59,
+     "Bestiarius (Beast Hunter)"
+    ],
+    [
+     59,
+     "Gladiator (Murmillo)"
+    ],
+    [
+     59,
+     "Gladiator (Retiarius)"
+    ],
+    [
+     60,
+     "Circus Faction Agent"
+    ],
+    [
+     60,
+     "Lanista / Crime Boss"
+    ],
+    [
+     61,
+     "Auxiliary Archer"
+    ],
+    [
+     61,
+     "Centurion"
+    ],
+    [
+     61,
+     "Legionary"
+    ],
+    [
+     61,
+     "Urban Cohort / Vigil (City Watch)"
+    ],
+    [
+     62,
+     "Lictor"
+    ],
+    [
+     62,
+     "Praetorian Guardsman"
+    ],
+    [
+     62,
+     "Praetorian Prefect"
+    ],
+    [
+     63,
+     "Popularis Tribune (Demagogue)"
+    ],
+    [
+     63,
+     "Senator / Patrician"
+    ],
+    [
+     64,
+     "Mithraic Pater"
+    ],
+    [
+     64,
+     "Provincial Governor (Praetor)"
+    ],
+    [
+     64,
+     "Vestal Virgin"
+    ],
+    [
+     65,
+     "Barbarian Warrior"
+    ],
+    [
+     65,
+     "Dacian Falx-Wielder"
+    ],
+    [
+     65,
+     "Parthian Cataphract"
+    ],
+    [
+     66,
+     "Barbarian Warlord"
+    ],
+    [
+     66,
+     "Druid / Eastern Mystic"
+    ],
+    [
+     66,
+     "Hunting Mastiff / War Dog"
+    ],
+    [
+     67,
+     "Bear / Aurochs"
+    ],
+    [
+     67,
+     "Lion"
+    ],
+    [
+     67,
+     "Nemean Beast (Mythic Lion / Calydonian Boar)"
+    ],
+    [
+     67,
+     "War Elephant"
+    ],
+    [
+     68,
      "Gaius Julius Caesar"
     ],
     [
-     50,
-     "Marcus Porcius Cato (the Younger)"
-    ],
-    [
-     50,
-     "Marcus Tullius Cicero"
-    ],
-    [
-     51,
+     68,
      "Gnaeus Pompeius Magnus"
     ],
     [
-     51,
-     "Lucius Cornelius Sulla"
+     69,
+     "Marcus Porcius Cato (the Younger)"
     ],
     [
-     52,
+     69,
+     "Marcus Tullius Cicero"
+    ],
+    [
+     69,
+     "Publius Clodius Pulcher"
+    ],
+    [
+     70,
      "Gaius Marius"
     ],
     [
-     52,
+     70,
+     "Lucius Cornelius Sulla"
+    ],
+    [
+     70,
+     "Marcus Antonius (Mark Antony)"
+    ],
+    [
+     71,
      "Imperator Caesar Augustus"
     ],
     [
-     52,
-     "Marcus Antonius (Mark Antony)"
+     79,
+     "Lucius Sergius Catilina"
+    ],
+    [
+     81,
+     "Gaius Verres"
+    ],
+    [
+     86,
+     "Gaius Turpilius Naso"
+    ],
+    [
+     86,
+     "Phileros"
+    ],
+    [
+     87,
+     "Aulus Didius Pollio"
+    ],
+    [
+     87,
+     "Numisia Procula"
+    ],
+    [
+     94,
+     "Aulus Fadius Crispinus"
+    ],
+    [
+     94,
+     "Publius Caesellius Varus"
+    ],
+    [
+     95,
+     "Publius Caesellius Eutychus"
+    ],
+    [
+     95,
+     "Theochrestos son of Philon"
+    ],
+    [
+     102,
+     "Aulus Plautius Venno"
+    ],
+    [
+     102,
+     "Gaius Titinius Calvus"
+    ],
+    [
+     103,
+     "Gnaeus Otacilius Eros"
+    ],
+    [
+     103,
+     "Marcus Veturius Philo"
     ]
    ],
    "dice_glyphs": [
     [
-     11,
+     15,
      "1 token(s): ['advantage']"
     ],
     [
-     12,
+     16,
      "2 token(s): ['boost boost', 'setback']"
     ],
     [
-     12,
+     17,
      "2 token(s): ['success', 'boost']"
     ],
     [
-     12,
+     17,
      "3 token(s): ['advantage advantage', 'boost', 'setback']"
     ],
     [
-     12,
+     17,
      "3 token(s): ['success', 'advantage', 'boost']"
     ],
     [
-     13,
+     18,
      "1 token(s): ['boost boost']"
     ],
     [
-     13,
+     18,
+     "1 token(s): ['boost']"
+    ],
+    [
+     18,
      "1 token(s): ['triumph']"
     ],
     [
-     13,
+     18,
      "2 token(s): ['boost boost', 'boost']"
     ],
     [
-     14,
-     "1 token(s): ['boost']"
-    ],
-    [
-     16,
-     "1 token(s): ['advantage']"
-    ],
-    [
-     16,
-     "1 token(s): ['boost']"
-    ],
-    [
-     16,
+     20,
      "2 token(s): ['boost', 'setback']"
     ],
     [
-     17,
-     "1 token(s): ['boost']"
+     21,
+     "2 token(s): ['boost', 'setback']"
     ],
     [
-     17,
-     "1 token(s): ['difficulty difficulty difficulty']"
+     22,
+     "2 token(s): ['boost', 'setback']"
     ],
     [
-     17,
-     "1 token(s): ['difficulty difficulty']"
+     23,
+     "2 token(s): ['boost', 'setback']"
     ],
     [
-     17,
-     "1 token(s): ['setback setback']"
+     24,
+     "2 token(s): ['boost', 'setback']"
     ],
     [
-     17,
-     "1 token(s): ['setback']"
+     25,
+     "3 token(s): ['difficulty difficulty', 'difficulty difficulty difficulty', 'despair']"
     ],
     [
-     17,
-     "2 token(s): ['boost', 'difficulty difficulty difficulty difficulty']"
-    ],
-    [
-     17,
-     "2 token(s): ['difficulty difficulty', 'setback']"
-    ],
-    [
-     18,
-     "1 token(s): ['boost boost']"
-    ],
-    [
-     18,
-     "1 token(s): ['boost']"
-    ],
-    [
-     18,
-     "1 token(s): ['difficulty difficulty']"
-    ],
-    [
-     18,
-     "1 token(s): ['setback setback']"
-    ],
-    [
-     18,
-     "2 token(s): ['boost', 'boost boost']"
-    ],
-    [
-     18,
-     "3 token(s): ['boost', 'boost boost boost', 'despair']"
-    ],
-    [
-     31,
-     "4 token(s): ['advantage', 'triumph', 'threat', 'despair']"
-    ],
-    [
-     32,
-     "7 token(s): ['boost', 'boost boost', 'setback', 'setback setback']"
-    ],
-    [
-     34,
+     28,
      "1 token(s): ['advantage']"
     ],
     [
-     34,
-     "2 token(s): ['boost boost', 'setback']"
+     28,
+     "1 token(s): ['boost']"
+    ],
+    [
+     28,
+     "1 token(s): ['difficulty difficulty difficulty']"
+    ],
+    [
+     28,
+     "1 token(s): ['setback setback']"
+    ],
+    [
+     28,
+     "1 token(s): ['setback']"
+    ],
+    [
+     28,
+     "2 token(s): ['boost', 'difficulty difficulty difficulty difficulty']"
+    ],
+    [
+     28,
+     "2 token(s): ['boost', 'setback']"
+    ],
+    [
+     29,
+     "1 token(s): ['boost']"
+    ],
+    [
+     29,
+     "1 token(s): ['difficulty difficulty difficulty']"
+    ],
+    [
+     29,
+     "1 token(s): ['difficulty difficulty']"
+    ],
+    [
+     29,
+     "1 token(s): ['setback setback']"
+    ],
+    [
+     29,
+     "1 token(s): ['setback']"
+    ],
+    [
+     29,
+     "2 token(s): ['boost', 'boost boost']"
+    ],
+    [
+     29,
+     "2 token(s): ['difficulty difficulty', 'setback']"
+    ],
+    [
+     30,
+     "1 token(s): ['boost boost']"
+    ],
+    [
+     30,
+     "1 token(s): ['boost']"
+    ],
+    [
+     30,
+     "3 token(s): ['boost', 'boost boost boost', 'despair']"
     ],
     [
      34,
-     "7 token(s): ['boost', 'boost', 'success', 'advantage']"
+     "4 token(s): ['advantage', 'triumph', 'threat', 'despair']"
     ],
     [
      35,
+     "7 token(s): ['boost', 'boost boost', 'setback', 'setback setback']"
+    ],
+    [
+     37,
+     "1 token(s): ['advantage']"
+    ],
+    [
+     37,
+     "2 token(s): ['boost boost', 'setback']"
+    ],
+    [
+     38,
+     "2 token(s): ['setback', 'setback']"
+    ],
+    [
+     38,
+     "7 token(s): ['boost', 'boost', 'success', 'advantage']"
+    ],
+    [
+     39,
      "2 token(s): ['advantage advantage advantage', 'boost boost']"
     ],
     [
-     36,
+     39,
+     "2 token(s): ['triumph', 'despair']"
+    ],
+    [
+     40,
      "3 token(s): ['boost', 'triumph', 'despair']"
     ],
     [
-     38,
+     80,
      "1 token(s): ['triumph']"
     ],
     [
-     38,
+     80,
      "2 token(s): ['advantage', 'setback']"
     ],
     [
-     41,
-     "1 token(s): ['triumph']"
+     83,
+     "2 token(s): ['despair', 'setback']"
     ],
     [
-     41,
-     "4 token(s): ['advantage', 'threat', 'advantage', 'threat']"
+     83,
+     "7 token(s): ['difficulty difficulty', 'advantage advantage', 'difficulty difficulty difficulty', 'difficulty difficulty']"
+    ],
+    [
+     84,
+     "1 token(s): ['boost']"
+    ],
+    [
+     84,
+     "7 token(s): ['difficulty difficulty difficulty', 'difficulty difficulty difficulty difficulty', 'difficulty difficulty', 'difficulty difficulty']"
+    ],
+    [
+     85,
+     "5 token(s): ['boost boost', 'setback', 'boost', 'success']"
+    ],
+    [
+     85,
+     "5 token(s): ['setback', 'triumph', 'difficulty difficulty difficulty difficulty', 'boost boost']"
+    ],
+    [
+     90,
+     "1 token(s): ['boost']"
+    ],
+    [
+     90,
+     "2 token(s): ['difficulty', 'despair']"
+    ],
+    [
+     92,
+     "2 token(s): ['boost', 'boost boost']"
+    ],
+    [
+     92,
+     "2 token(s): ['boost', 'setback']"
+    ],
+    [
+     92,
+     "2 token(s): ['setback', 'despair']"
+    ],
+    [
+     93,
+     "4 token(s): ['difficulty difficulty', 'difficulty difficulty difficulty', 'boost', 'difficulty difficulty difficulty']"
+    ],
+    [
+     98,
+     "2 token(s): ['difficulty difficulty', 'despair']"
+    ],
+    [
+     98,
+     "2 token(s): ['setback', 'boost boost']"
+    ],
+    [
+     100,
+     "2 token(s): ['setback', 'despair']"
     ]
    ],
    "table_fullwidth": [
     [
-     15,
-     "9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Price/Rarit"
+     20,
+     "3col x 3row | Tier / Value / Scope / Examples"
     ],
     [
-     16,
+     21,
+     "3col x 3row | Tier / Value / Scope / Examples"
+    ],
+    [
+     22,
+     "3col x 3row | Tier / Value / Scope / Examples"
+    ],
+    [
+     23,
+     "3col x 3row | Tier / Value / Scope / Examples"
+    ],
+    [
+     24,
+     "3col x 3row | Tier / Value / Scope / Examples"
+    ],
+    [
+     25,
+     "4col x 3row | Favor Tier / Value / Rarity Limit / Terms & Obligations / Ex"
+    ],
+    [
+     27,
      "6col x 8row | Armor / Shield / Soak / Def / Enc / HP / Price/Rarity"
     ],
     [
-     31,
+     27,
+     "9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Price/Rarit"
+    ],
+    [
+     34,
      "3col x 6row | Starting Dignitas / Who / Dignitas"
     ],
     [
-     32,
+     36,
      "3col x 10row | d10 / Desire (what they chase) / Fear (what they dread)"
     ],
     [
-     33,
+     36,
      "3col x 10row | d10 / Strength (what steadies them) / Flaw (what undoes them"
     ],
     [
-     33,
+     37,
      "4col x 4row | Audience / Size / Check difficulty / Strain threshold"
+    ],
+    [
+     97,
+     "3col x 6row | d6 / Called in for the bill / Called in against the bill"
     ]
    ],
    "procedure": [
     [
-     34,
-     "Procedural Trump Cards"
-    ],
-    [
-     34,
+     37,
      "The Five Parts (optional maneuvers & once-per-speech beats)"
     ],
     [
-     36,
+     38,
+     "Procedural Trump Cards"
+    ],
+    [
+     40,
      "Using Favors"
+    ],
+    [
+     83,
+     "The Expiation Clock (start at 1; Act III opens at 6)"
+    ],
+    [
+     89,
+     "The Seal Clock (eight segments)"
+    ],
+    [
+     97,
+     "The Order of a Tribal Assembly (117 BCE)"
+    ],
+    [
+     99,
+     "The Night Clock: Bread and Heat"
+    ]
+   ],
+   "_chapter_starts_page": [
+    [
+     41,
+     "Chapter 4: The Roman World"
+    ],
+    [
+     110,
+     "Appendix II: Sources & Resources"
     ]
    ],
    "readaloud": [
     [
-     36,
+     79,
      "Before cock-crow, a hammering at the door. Yo"
     ],
     [
-     37,
+     79,
      "Cicero yields the floor. A young Gaius Julius"
     ],
     [
-     37,
+     79,
      "The torches of the envoys' escort bob toward "
     ],
     [
-     38,
+     80,
      "Sicily remembers. In a dim Syracusan portico "
     ],
     [
-     38,
+     80,
      "The benches are packed; half of Rome has come"
     ],
     [
-     39,
+     81,
      "A magistrate's man finds you in the ash. \u201cThe"
     ],
     [
-     39,
+     81,
      "You smell it before you see it \u2014 then the sky"
+    ],
+    [
+     82,
+     "The storm has passed by the time you reach th"
+    ],
+    [
+     84,
+     "The room is a storeroom behind the promagiste"
+    ],
+    [
+     85,
+     "The villa sits above the lake on the slope of"
+    ],
+    [
+     88,
+     "By the second hour the atrium of the house on"
+    ],
+    [
+     92,
+     "The Curia doors stand open to the Forum, and "
+    ],
+    [
+     96,
+     "The Comitium is a ring of stone steps below t"
+    ],
+    [
+     100,
+     "The sky is grey over the Esquiline when the r"
+    ]
+   ],
+   "smallcaps_tags": [
+    [
+     79,
+     "['Fated']"
+    ],
+    [
+     86,
+     "['Fated', 'Mythic']"
     ]
    ]
   }
@@ -1329,673 +2089,1083 @@
   "dice_glyphs": [
    {
     "item": "1 token(s): ['advantage']",
-    "weasyprint_page": 29,
-    "weavon_page": 34
-   },
-   {
-    "item": "1 token(s): ['triumph']",
-    "weasyprint_page": 37,
-    "weavon_page": 41
-   },
-   {
-    "item": "2 token(s): ['boost boost', 'boost']",
-    "weasyprint_page": 14,
-    "weavon_page": 13
+    "takumi_page": 38,
+    "weavon_page": 37
    },
    {
     "item": "2 token(s): ['boost boost', 'setback']",
-    "weasyprint_page": 30,
-    "weavon_page": 34
+    "takumi_page": 38,
+    "weavon_page": 37
    },
    {
     "item": "2 token(s): ['success', 'boost']",
-    "weasyprint_page": 14,
-    "weavon_page": 12
+    "takumi_page": 21,
+    "weavon_page": 17
    },
    {
     "item": "3 token(s): ['advantage advantage', 'boost', 'setback']",
-    "weasyprint_page": 14,
-    "weavon_page": 12
+    "takumi_page": 21,
+    "weavon_page": 17
    },
    {
     "item": "3 token(s): ['success', 'advantage', 'boost']",
-    "weasyprint_page": 14,
-    "weavon_page": 12
-   },
-   {
-    "item": "1 token(s): ['boost']",
-    "weasyprint_page": 19,
-    "weavon_page": 18
-   },
-   {
-    "item": "1 token(s): ['difficulty difficulty difficulty']",
-    "weasyprint_page": 18,
-    "weavon_page": 17
-   },
-   {
-    "item": "2 token(s): ['boost', 'difficulty difficulty difficulty difficulty']",
-    "weasyprint_page": 17,
-    "weavon_page": 17
-   },
-   {
-    "item": "2 token(s): ['boost', 'setback']",
-    "weasyprint_page": 17,
-    "weavon_page": 16
-   },
-   {
-    "item": "1 token(s): ['difficulty difficulty']",
-    "weasyprint_page": 18,
-    "weavon_page": 18
-   },
-   {
-    "item": "1 token(s): ['setback setback']",
-    "weasyprint_page": 18,
-    "weavon_page": 18
-   },
-   {
-    "item": "1 token(s): ['setback']",
-    "weasyprint_page": 18,
-    "weavon_page": 17
-   },
-   {
-    "item": "2 token(s): ['boost', 'boost boost']",
-    "weasyprint_page": 18,
-    "weavon_page": 18
-   },
-   {
-    "item": "2 token(s): ['difficulty difficulty', 'setback']",
-    "weasyprint_page": 18,
+    "takumi_page": 21,
     "weavon_page": 17
    },
    {
     "item": "1 token(s): ['boost boost']",
-    "weasyprint_page": 19,
+    "takumi_page": 32,
+    "weavon_page": 30
+   },
+   {
+    "item": "1 token(s): ['boost']",
+    "takumi_page": 88,
+    "weavon_page": 90
+   },
+   {
+    "item": "1 token(s): ['triumph']",
+    "takumi_page": 78,
+    "weavon_page": 80
+   },
+   {
+    "item": "2 token(s): ['boost boost', 'boost']",
+    "takumi_page": 22,
     "weavon_page": 18
+   },
+   {
+    "item": "2 token(s): ['boost', 'setback']",
+    "takumi_page": 31,
+    "weavon_page": 92
+   },
+   {
+    "item": "3 token(s): ['difficulty difficulty', 'difficulty difficulty difficulty', 'despair']",
+    "takumi_page": 28,
+    "weavon_page": 25
+   },
+   {
+    "item": "1 token(s): ['difficulty difficulty difficulty']",
+    "takumi_page": 102,
+    "weavon_page": 29
+   },
+   {
+    "item": "1 token(s): ['setback setback']",
+    "takumi_page": 32,
+    "weavon_page": 29
+   },
+   {
+    "item": "1 token(s): ['setback']",
+    "takumi_page": 32,
+    "weavon_page": 29
+   },
+   {
+    "item": "2 token(s): ['boost', 'difficulty difficulty difficulty difficulty']",
+    "takumi_page": 31,
+    "weavon_page": 28
+   },
+   {
+    "item": "2 token(s): ['difficulty difficulty', 'setback']",
+    "takumi_page": 31,
+    "weavon_page": 29
+   },
+   {
+    "item": "1 token(s): ['difficulty difficulty']",
+    "takumi_page": 32,
+    "weavon_page": 29
+   },
+   {
+    "item": "2 token(s): ['boost', 'boost boost']",
+    "takumi_page": 89,
+    "weavon_page": 92
    },
    {
     "item": "3 token(s): ['boost', 'boost boost boost', 'despair']",
-    "weasyprint_page": 19,
-    "weavon_page": 18
+    "takumi_page": 33,
+    "weavon_page": 30
    },
    {
     "item": "4 token(s): ['advantage', 'triumph', 'threat', 'despair']",
-    "weasyprint_page": 28,
-    "weavon_page": 31
-   },
-   {
-    "item": "7 token(s): ['boost', 'boost boost', 'setback', 'setback setback']",
-    "weasyprint_page": 28,
-    "weavon_page": 32
-   },
-   {
-    "item": "7 token(s): ['boost', 'boost', 'success', 'advantage']",
-    "weasyprint_page": 30,
+    "takumi_page": 36,
     "weavon_page": 34
    },
    {
-    "item": "2 token(s): ['advantage advantage advantage', 'boost boost']",
-    "weasyprint_page": 31,
+    "item": "7 token(s): ['boost', 'boost boost', 'setback', 'setback setback']",
+    "takumi_page": 37,
     "weavon_page": 35
    },
    {
-    "item": "3 token(s): ['boost', 'triumph', 'despair']",
-    "weasyprint_page": 31,
-    "weavon_page": 36
-   },
-   {
-    "item": "2 token(s): ['advantage', 'setback']",
-    "weasyprint_page": 33,
+    "item": "7 token(s): ['boost', 'boost', 'success', 'advantage']",
+    "takumi_page": 38,
     "weavon_page": 38
    },
    {
-    "item": "4 token(s): ['advantage', 'threat', 'advantage', 'threat']",
-    "weasyprint_page": 37,
-    "weavon_page": 41
+    "item": "2 token(s): ['setback', 'setback']",
+    "takumi_page": 39,
+    "weavon_page": 38
+   },
+   {
+    "item": "2 token(s): ['advantage advantage advantage', 'boost boost']",
+    "takumi_page": 40,
+    "weavon_page": 39
+   },
+   {
+    "item": "2 token(s): ['triumph', 'despair']",
+    "takumi_page": 40,
+    "weavon_page": 39
+   },
+   {
+    "item": "2 token(s): ['advantage', 'setback']",
+    "takumi_page": 77,
+    "weavon_page": 80
+   },
+   {
+    "item": "2 token(s): ['despair', 'setback']",
+    "takumi_page": 80,
+    "weavon_page": 83
+   },
+   {
+    "item": "7 token(s): ['difficulty difficulty', 'advantage advantage', 'difficulty difficulty difficulty', 'difficulty difficulty']",
+    "takumi_page": 80,
+    "weavon_page": 83
+   },
+   {
+    "item": "7 token(s): ['difficulty difficulty difficulty', 'difficulty difficulty difficulty difficulty', 'difficulty difficulty', 'difficulty difficulty']",
+    "takumi_page": 81,
+    "weavon_page": 84
+   },
+   {
+    "item": "5 token(s): ['boost boost', 'setback', 'boost', 'success']",
+    "takumi_page": 82,
+    "weavon_page": 85
+   },
+   {
+    "item": "5 token(s): ['setback', 'triumph', 'difficulty difficulty difficulty difficulty', 'boost boost']",
+    "takumi_page": 82,
+    "weavon_page": 85
+   },
+   {
+    "item": "2 token(s): ['difficulty', 'despair']",
+    "takumi_page": 88,
+    "weavon_page": 90
+   },
+   {
+    "item": "2 token(s): ['setback', 'despair']",
+    "takumi_page": 98,
+    "weavon_page": 100
+   },
+   {
+    "item": "4 token(s): ['difficulty difficulty', 'difficulty difficulty difficulty', 'boost', 'difficulty difficulty difficulty']",
+    "takumi_page": 92,
+    "weavon_page": 93
+   },
+   {
+    "item": "2 token(s): ['difficulty difficulty', 'despair']",
+    "takumi_page": 96,
+    "weavon_page": 98
+   },
+   {
+    "item": "2 token(s): ['setback', 'boost boost']",
+    "takumi_page": 97,
+    "weavon_page": 98
    }
   ],
   "endnote_markers": [
    {
-    "item": "1 marker(s): Birth set the baseline, not achievement.",
-    "weasyprint_page": 6,
+    "item": "1 marker(s): His friends were sad at being about to l",
+    "takumi_page": 5,
     "weavon_page": 2
    },
    {
-    "item": "1 marker(s): Roman law did not pretend to treat every",
-    "weasyprint_page": 6,
-    "weavon_page": 3
+    "item": "1 marker(s): *Clientela*, the relationship between pa",
+    "takumi_page": 11,
+    "weavon_page": 4
    },
    {
-    "item": "1 marker(s): The city of Rome held perhaps a million ",
-    "weasyprint_page": 6,
-    "weavon_page": 3
+    "item": "1 marker(s): The *paterfamilias*, the legally indepen",
+    "takumi_page": 11,
+    "weavon_page": 4
    },
    {
-    "item": "3 marker(s): Slaves were property, \u201clooked upon in la",
-    "weasyprint_page": 6,
-    "weavon_page": 2
+    "item": "2 marker(s): Rome's imperial population is uncertain:",
+    "takumi_page": 11,
+    "weavon_page": 5
+   },
+   {
+    "item": "3 marker(s): Roman law treated enslaved people as pos",
+    "takumi_page": 11,
+    "weavon_page": 4
+   },
+   {
+    "item": "1 marker(s): Beyond the *limes*, the frontier zone, l",
+    "takumi_page": 12,
+    "weavon_page": 6
+   },
+   {
+    "item": "1 marker(s): Farther east, Roman writers associated *",
+    "takumi_page": 12,
+    "weavon_page": 6
+   },
+   {
+    "item": "1 marker(s): Public priesthoods honour Rome's gods an",
+    "takumi_page": 12,
+    "weavon_page": 5
+   },
+   {
+    "item": "1 marker(s): Rome and the Alban Hills, autumn, c. 90 ",
+    "takumi_page": 79,
+    "weavon_page": 82
+   },
+   {
+    "item": "1 marker(s): **The informer.** At dusk on the second ",
+    "takumi_page": 80,
+    "weavon_page": 83
+   },
+   {
+    "item": "2 marker(s): **What's going on:** Phileros has never ",
+    "takumi_page": 81,
+    "weavon_page": 84
+   },
+   {
+    "item": "2 marker(s): **What's going on:** run the hearing as ",
+    "takumi_page": 82,
+    "weavon_page": 85
+   },
+   {
+    "item": "1 marker(s): In a [[Fated]] or [[Mythic]] Rome, the o",
+    "takumi_page": 83,
+    "weavon_page": 86
+   },
+   {
+    "item": "3 marker(s): **Endings.** *Testimony broken:* Callity",
+    "takumi_page": 83,
+    "weavon_page": 85
+   },
+   {
+    "item": "2 marker(s): Rome, the ninth of November, c. 103 CE \u2014",
+    "takumi_page": 85,
+    "weavon_page": 88
+   },
+   {
+    "item": "3 marker(s): **What's going on:** Varus took a great ",
+    "takumi_page": 86,
+    "weavon_page": 89
+   },
+   {
+    "item": "3 marker(s): **Why run, and why now.** Trajan has rul",
+    "takumi_page": 86,
+    "weavon_page": 89
+   },
+   {
+    "item": "2 marker(s): **What's going on:** wagons may not be d",
+    "takumi_page": 88,
+    "weavon_page": 91
+   },
+   {
+    "item": "1 marker(s): **The motions.** Three *sententiae* are ",
+    "takumi_page": 90,
+    "weavon_page": 92
+   },
+   {
+    "item": "1 marker(s): **The road to Portus.** Out over the riv",
+    "takumi_page": 92,
+    "weavon_page": 93
+   },
+   {
+    "item": "2 marker(s): Rome, spring of 117 BCE \u2014 a fictional ep",
+    "takumi_page": 94,
+    "weavon_page": 96
+   },
+   {
+    "item": "1 marker(s): **What's going on:** Plautius's veto is ",
+    "takumi_page": 95,
+    "weavon_page": 97
+   },
+   {
+    "item": "3 marker(s): **What's going on:** two engines run all",
+    "takumi_page": 97,
+    "weavon_page": 99
+   },
+   {
+    "item": "1 marker(s): **Arguments both sides will reach for.**",
+    "takumi_page": 102,
+    "weavon_page": 101
    }
   ],
   "endnotes_block": [
    {
-    "item": "Setting Overview: 7 notes",
-    "weasyprint_page": 7,
-    "weavon_page": 4
+    "item": "Introduction: 14 notes",
+    "takumi_page": 13,
+    "weavon_page": 6
+   },
+   {
+    "item": "Chapter 6: The Game Master: 54 notes",
+    "takumi_page": 104,
+    "weavon_page": 104
    }
   ],
   "h1_chapter_opening": [
    {
     "item": "Introduction",
-    "weasyprint_page": 5,
+    "takumi_page": 5,
     "weavon_page": 1
    },
    {
-    "item": "Setting Overview",
-    "weasyprint_page": 6,
-    "weavon_page": 2
-   },
-   {
     "item": "Chapter 1: Character Creation",
-    "weasyprint_page": 8,
-    "weavon_page": 5
+    "takumi_page": 14,
+    "weavon_page": 7
    },
    {
-    "item": "New Skills",
-    "weasyprint_page": 11,
-    "weavon_page": 9
+    "item": "Chapter 2: Equipment and Vehicles",
+    "takumi_page": 28,
+    "weavon_page": 24
    },
    {
-    "item": "New Talents",
-    "weasyprint_page": 13,
-    "weavon_page": 10
+    "item": "Chapter 3: The Theater of Power",
+    "takumi_page": 36,
+    "weavon_page": 34
    },
    {
-    "item": "Chapter 2: Gear and Vehicles",
-    "weasyprint_page": 16,
-    "weavon_page": 14
+    "item": "Chapter 4: The Roman World",
+    "takumi_page": 43,
+    "weavon_page": 41
    },
    {
-    "item": "Adversaries",
-    "weasyprint_page": 22,
-    "weavon_page": 22
+    "item": "Chapter 5: Adversaries",
+    "takumi_page": 56,
+    "weavon_page": 55
    },
    {
-    "item": "The Theater of Power",
-    "weasyprint_page": 28,
-    "weavon_page": 31
+    "item": "Chapter 6: The Game Master",
+    "takumi_page": 69,
+    "weavon_page": 71
    },
    {
-    "item": "Starter Scenarios",
-    "weasyprint_page": 32,
-    "weavon_page": 36
+    "item": "Appendix I: Lexicon",
+    "takumi_page": 109,
+    "weavon_page": 108
    },
    {
-    "item": "Running Imperial Rome",
-    "weasyprint_page": 36,
-    "weavon_page": 40
-   },
-   {
-    "item": "A Gazetteer of the Roman World",
-    "weasyprint_page": 39,
-    "weavon_page": 42
-   },
-   {
-    "item": "Dramatis Personae",
-    "weasyprint_page": 46,
-    "weavon_page": 49
-   },
-   {
-    "item": "Common Terms",
-    "weasyprint_page": 50,
-    "weavon_page": 53
-   },
-   {
-    "item": "Appendix: Sources & Resources",
-    "weasyprint_page": 51,
-    "weavon_page": 54
+    "item": "Appendix II: Sources & Resources",
+    "takumi_page": 111,
+    "weavon_page": 110
    }
   ],
   "h2_banner": [
    {
-    "item": "Chapter 1: Character Creation -> Archetypes",
-    "weasyprint_page": 5,
+    "item": "Introduction -> Roleplaying in Imperial Rome",
+    "takumi_page": 6,
+    "weavon_page": 1
+   },
+   {
+    "item": "Introduction -> Setting Rules",
+    "takumi_page": 6,
+    "weavon_page": 3
+   },
+   {
+    "item": "Introduction -> Welcome to Gens Togata",
+    "takumi_page": 6,
     "weavon_page": 2
+   },
+   {
+    "item": "Chapter 2: Equipment and Vehicles -> Social Instruments",
+    "takumi_page": 7,
+    "weavon_page": 3
+   },
+   {
+    "item": "Introduction -> What Rome Looked Like",
+    "takumi_page": 7,
+    "weavon_page": 3
+   },
+   {
+    "item": "Introduction -> Adventures in the Eternal City",
+    "takumi_page": 12,
+    "weavon_page": 5
+   },
+   {
+    "item": "Introduction -> Beyond the Frontier",
+    "takumi_page": 12,
+    "weavon_page": 6
+   },
+   {
+    "item": "Chapter 1: Character Creation -> Creating Your Character",
+    "takumi_page": 14,
+    "weavon_page": 7
+   },
+   {
+    "item": "Chapter 1: Character Creation -> Step 1: Determine Background",
+    "takumi_page": 14,
+    "weavon_page": 7
+   },
+   {
+    "item": "Chapter 1: Character Creation -> Step 2: Select a Character Archetype",
+    "takumi_page": 14,
+    "weavon_page": 7
+   },
+   {
+    "item": "Chapter 1: Character Creation -> Step 3: Choose a Career",
+    "takumi_page": 14,
+    "weavon_page": 7
+   },
+   {
+    "item": "Chapter 1: Character Creation -> Step 6: Determine Status & Favors",
+    "takumi_page": 14,
+    "weavon_page": 7
+   },
+   {
+    "item": "Chapter 1: Character Creation -> New Skills",
+    "takumi_page": 18,
+    "weavon_page": 13
+   },
+   {
+    "item": "Chapter 1: Character Creation -> New Talents",
+    "takumi_page": 19,
+    "weavon_page": 14
+   },
+   {
+    "item": "Chapter 1: Character Creation -> Factions & Roman Orders",
+    "takumi_page": 23,
+    "weavon_page": 19
+   },
+   {
+    "item": "Chapter 2: Equipment and Vehicles -> Acquiring Goods & Favor Economy",
+    "takumi_page": 28,
+    "weavon_page": 24
+   },
+   {
+    "item": "Chapter 2: Equipment and Vehicles -> The Economy of Rome",
+    "takumi_page": 28,
+    "weavon_page": 24
+   },
+   {
+    "item": "Chapter 2: Equipment and Vehicles -> Armor & Shields",
+    "takumi_page": 29,
+    "weavon_page": 26
+   },
+   {
+    "item": "Chapter 2: Equipment and Vehicles -> Arms & Armor of Quality",
+    "takumi_page": 30,
+    "weavon_page": 28
+   },
+   {
+    "item": "Chapter 2: Equipment and Vehicles -> Gear & Tools",
+    "takumi_page": 31,
+    "weavon_page": 28
+   },
+   {
+    "item": "Chapter 2: Equipment and Vehicles -> Beasts & Vehicles",
+    "takumi_page": 34,
+    "weavon_page": 31
+   },
+   {
+    "item": "Chapter 3: The Theater of Power -> The Arena of Status",
+    "takumi_page": 36,
+    "weavon_page": 34
+   },
+   {
+    "item": "Chapter 6: The Game Master -> Starter Scenarios",
+    "takumi_page": 76,
+    "weavon_page": 78
    }
   ],
   "procedure": [
    {
     "item": "Using Favors",
-    "weasyprint_page": 31,
-    "weavon_page": 36
+    "takumi_page": 41,
+    "weavon_page": 40
+   },
+   {
+    "item": "The Order of a Tribal Assembly (117 BCE)",
+    "takumi_page": 96,
+    "weavon_page": 97
+   },
+   {
+    "item": "The Night Clock: Bread and Heat",
+    "takumi_page": 97,
+    "weavon_page": 99
    }
   ],
   "readaloud": [
    {
     "item": "Before cock-crow, a hammering at the door. Yo",
-    "weasyprint_page": 32,
-    "weavon_page": 36
+    "takumi_page": 76,
+    "weavon_page": 79
    },
    {
     "item": "The torches of the envoys' escort bob toward ",
-    "weasyprint_page": 32,
-    "weavon_page": 37
+    "takumi_page": 76,
+    "weavon_page": 79
    },
    {
     "item": "Cicero yields the floor. A young Gaius Julius",
-    "weasyprint_page": 33,
-    "weavon_page": 37
+    "takumi_page": 77,
+    "weavon_page": 79
    },
    {
     "item": "Sicily remembers. In a dim Syracusan portico ",
-    "weasyprint_page": 33,
-    "weavon_page": 38
-   },
-   {
-    "item": "The benches are packed; half of Rome has come",
-    "weasyprint_page": 33,
-    "weavon_page": 38
+    "takumi_page": 77,
+    "weavon_page": 80
    },
    {
     "item": "A magistrate's man finds you in the ash. \u201cThe",
-    "weasyprint_page": 34,
-    "weavon_page": 39
+    "takumi_page": 78,
+    "weavon_page": 81
+   },
+   {
+    "item": "The benches are packed; half of Rome has come",
+    "takumi_page": 78,
+    "weavon_page": 80
    },
    {
     "item": "You smell it before you see it \u2014 then the sky",
-    "weasyprint_page": 34,
-    "weavon_page": 39
+    "takumi_page": 78,
+    "weavon_page": 81
+   },
+   {
+    "item": "The storm has passed by the time you reach th",
+    "takumi_page": 79,
+    "weavon_page": 82
+   },
+   {
+    "item": "The room is a storeroom behind the promagiste",
+    "takumi_page": 81,
+    "weavon_page": 84
+   },
+   {
+    "item": "The villa sits above the lake on the slope of",
+    "takumi_page": 82,
+    "weavon_page": 85
+   },
+   {
+    "item": "By the second hour the atrium of the house on",
+    "takumi_page": 86,
+    "weavon_page": 88
+   },
+   {
+    "item": "The Curia doors stand open to the Forum, and ",
+    "takumi_page": 89,
+    "weavon_page": 92
+   },
+   {
+    "item": "The Comitium is a ring of stone steps below t",
+    "takumi_page": 95,
+    "weavon_page": 96
+   },
+   {
+    "item": "The sky is grey over the Esquiline when the r",
+    "takumi_page": 99,
+    "weavon_page": 100
    }
   ],
   "sidebar": [
    {
-    "item": "A Note on Slavery and History",
-    "weasyprint_page": 5,
-    "weavon_page": 2
-   },
-   {
-    "item": "Dialing the Supernatural",
-    "weasyprint_page": 7,
+    "item": "A Brief Roman Timeline",
+    "takumi_page": 9,
     "weavon_page": 3
    },
    {
-    "item": "The Edge of the World: Serica",
-    "weasyprint_page": 7,
-    "weavon_page": 4
-   },
-   {
     "item": "Archetype and Career Are Independent",
-    "weasyprint_page": 8,
-    "weavon_page": 5
+    "takumi_page": 15,
+    "weavon_page": 8
    },
    {
     "item": "Siege Engines",
-    "weasyprint_page": 21,
-    "weavon_page": 22
-   },
-   {
-    "item": "The Thin Empire",
-    "weasyprint_page": 37,
-    "weavon_page": 41
-   },
-   {
-    "item": "The Pomerium: Rome's Sacred Line",
-    "weasyprint_page": 42,
-    "weavon_page": 46
+    "takumi_page": 35,
+    "weavon_page": 34
    }
   ],
   "smallcaps_tags": [
    {
-    "item": "['Mythic']",
-    "weasyprint_page": 7,
-    "weavon_page": 4
+    "item": "['Fated']",
+    "takumi_page": 76,
+    "weavon_page": 79
    },
    {
-    "item": "['Fated']",
-    "weasyprint_page": 37,
-    "weavon_page": 41
+    "item": "['Fated', 'Mythic']",
+    "takumi_page": 83,
+    "weavon_page": 86
    }
   ],
   "statblock": [
    {
     "item": "Equestrian",
-    "weasyprint_page": 8,
-    "weavon_page": 5
+    "takumi_page": 15,
+    "weavon_page": 8
    },
    {
     "item": "Patrician",
-    "weasyprint_page": 8,
-    "weavon_page": 5
+    "takumi_page": 15,
+    "weavon_page": 8
    },
    {
     "item": "Plebeian",
-    "weasyprint_page": 8,
-    "weavon_page": 6
+    "takumi_page": 15,
+    "weavon_page": 9
    },
    {
     "item": "Barbarian",
-    "weasyprint_page": 9,
-    "weavon_page": 7
+    "takumi_page": 16,
+    "weavon_page": 10
    },
    {
     "item": "Freedman",
-    "weasyprint_page": 9,
-    "weavon_page": 6
+    "takumi_page": 16,
+    "weavon_page": 9
    },
    {
     "item": "Provincial",
-    "weasyprint_page": 9,
-    "weavon_page": 6
+    "takumi_page": 16,
+    "weavon_page": 10
    },
    {
     "item": "Slave",
-    "weasyprint_page": 9,
-    "weavon_page": 7
+    "takumi_page": 16,
+    "weavon_page": 10
    },
    {
     "item": "Liburnian (Light Galley)",
-    "weasyprint_page": 20,
-    "weavon_page": 20
+    "takumi_page": 34,
+    "weavon_page": 32
    },
    {
     "item": "Racing Chariot (Biga / Quadriga)",
-    "weasyprint_page": 20,
-    "weavon_page": 19
+    "takumi_page": 34,
+    "weavon_page": 31
    },
    {
     "item": "Travel Carriage & Ox-Cart (Raeda / Plaustrum)",
-    "weasyprint_page": 20,
-    "weavon_page": 20
+    "takumi_page": 34,
+    "weavon_page": 32
    },
    {
     "item": "Trireme (War Galley)",
-    "weasyprint_page": 20,
-    "weavon_page": 21
+    "takumi_page": 34,
+    "weavon_page": 33
    },
    {
     "item": "Merchantman (Corbita)",
-    "weasyprint_page": 21,
-    "weavon_page": 21
+    "takumi_page": 35,
+    "weavon_page": 33
    },
    {
     "item": "Warhorse / Riding Horse",
-    "weasyprint_page": 21,
-    "weavon_page": 22
-   },
-   {
-    "item": "Auxiliary Archer",
-    "weasyprint_page": 22,
-    "weavon_page": 22
-   },
-   {
-    "item": "Centurion",
-    "weasyprint_page": 22,
-    "weavon_page": 23
-   },
-   {
-    "item": "Legionary",
-    "weasyprint_page": 22,
-    "weavon_page": 22
-   },
-   {
-    "item": "Praetorian Guardsman",
-    "weasyprint_page": 22,
-    "weavon_page": 23
-   },
-   {
-    "item": "Urban Cohort / Vigil (City Watch)",
-    "weasyprint_page": 22,
-    "weavon_page": 23
-   },
-   {
-    "item": "Gladiator (Murmillo)",
-    "weasyprint_page": 23,
-    "weavon_page": 25
-   },
-   {
-    "item": "Gladiator (Retiarius)",
-    "weasyprint_page": 23,
-    "weavon_page": 25
-   },
-   {
-    "item": "Lictor",
-    "weasyprint_page": 23,
-    "weavon_page": 24
-   },
-   {
-    "item": "Praetorian Prefect",
-    "weasyprint_page": 23,
-    "weavon_page": 24
-   },
-   {
-    "item": "Senator / Patrician",
-    "weasyprint_page": 23,
-    "weavon_page": 24
-   },
-   {
-    "item": "Bandit / Latro",
-    "weasyprint_page": 24,
-    "weavon_page": 26
-   },
-   {
-    "item": "Barbarian Warrior",
-    "weasyprint_page": 24,
-    "weavon_page": 26
-   },
-   {
-    "item": "Lanista / Crime Boss",
-    "weasyprint_page": 24,
-    "weavon_page": 25
-   },
-   {
-    "item": "Parthian Cataphract",
-    "weasyprint_page": 24,
-    "weavon_page": 26
-   },
-   {
-    "item": "Pirate",
-    "weasyprint_page": 24,
-    "weavon_page": 26
-   },
-   {
-    "item": "Street Tough / Collegia Thug",
-    "weasyprint_page": 24,
-    "weavon_page": 25
-   },
-   {
-    "item": "Barbarian Warlord",
-    "weasyprint_page": 25,
-    "weavon_page": 27
-   },
-   {
-    "item": "Bear / Aurochs",
-    "weasyprint_page": 25,
-    "weavon_page": 28
-   },
-   {
-    "item": "Druid / Eastern Mystic",
-    "weasyprint_page": 25,
-    "weavon_page": 27
-   },
-   {
-    "item": "Lion",
-    "weasyprint_page": 25,
-    "weavon_page": 27
-   },
-   {
-    "item": "War Elephant",
-    "weasyprint_page": 25,
-    "weavon_page": 28
-   },
-   {
-    "item": "Delator (Informer)",
-    "weasyprint_page": 26,
-    "weavon_page": 28
-   },
-   {
-    "item": "Matrona (The Grande Dame)",
-    "weasyprint_page": 26,
-    "weavon_page": 29
-   },
-   {
-    "item": "Popularis Tribune (Demagogue)",
-    "weasyprint_page": 26,
-    "weavon_page": 29
-   },
-   {
-    "item": "Stoic Philosopher (Advisor)",
-    "weasyprint_page": 26,
-    "weavon_page": 29
-   },
-   {
-    "item": "Epicurean Philosopher (Advisor)",
-    "weasyprint_page": 27,
-    "weavon_page": 30
-   },
-   {
-    "item": "Vestal Virgin",
-    "weasyprint_page": 27,
-    "weavon_page": 30
-   },
-   {
-    "item": "Lucius Sergius Catilina",
-    "weasyprint_page": 33,
-    "weavon_page": 37
-   },
-   {
-    "item": "Gaius Verres",
-    "weasyprint_page": 34,
-    "weavon_page": 38
+    "takumi_page": 35,
+    "weavon_page": 34
    },
    {
     "item": "Caecilia Attica",
-    "weasyprint_page": 39,
-    "weavon_page": 43
+    "takumi_page": 44,
+    "weavon_page": 42
    },
    {
     "item": "Hyacinthus",
-    "weasyprint_page": 40,
+    "takumi_page": 44,
+    "weavon_page": 42
+   },
+   {
+    "item": "Cornelia",
+    "takumi_page": 45,
     "weavon_page": 43
    },
    {
+    "item": "Gaius Vibidius",
+    "takumi_page": 46,
+    "weavon_page": 45
+   },
+   {
     "item": "Rufio Scaeva",
-    "weasyprint_page": 40,
+    "takumi_page": 46,
     "weavon_page": 44
    },
    {
     "item": "Hermogenes",
-    "weasyprint_page": 41,
-    "weavon_page": 45
-   },
-   {
-    "item": "Tha\u00efs of the Iseum",
-    "weasyprint_page": 41,
-    "weavon_page": 45
-   },
-   {
-    "item": "Verax the Thracian",
-    "weasyprint_page": 41,
-    "weavon_page": 44
-   },
-   {
-    "item": "Eutyches the Green",
-    "weasyprint_page": 42,
+    "takumi_page": 47,
     "weavon_page": 46
    },
    {
-    "item": "Fortunata",
-    "weasyprint_page": 42,
+    "item": "Verax the Thracian",
+    "takumi_page": 47,
+    "weavon_page": 46
+   },
+   {
+    "item": "Lucius Calpurnius",
+    "takumi_page": 48,
     "weavon_page": 47
    },
    {
-    "item": "Zenon of Alexandria",
-    "weasyprint_page": 43,
+    "item": "Tha\u00efs of the Iseum",
+    "takumi_page": 49,
     "weavon_page": 48
    },
    {
-    "item": "Esico",
-    "weasyprint_page": 44,
+    "item": "Tiberius Iunius",
+    "takumi_page": 49,
     "weavon_page": 48
    },
    {
-    "item": "Lucius Petronius",
-    "weasyprint_page": 44,
+    "item": "Eutyches the Green",
+    "takumi_page": 50,
     "weavon_page": 49
    },
    {
+    "item": "Fortunata",
+    "takumi_page": 51,
+    "weavon_page": 50
+   },
+   {
+    "item": "Esico",
+    "takumi_page": 52,
+    "weavon_page": 51
+   },
+   {
     "item": "Zabdibel of Palmyra",
-    "weasyprint_page": 44,
-    "weavon_page": 48
+    "takumi_page": 53,
+    "weavon_page": 52
    },
    {
-    "item": "Marcus Porcius Cato (the Younger)",
-    "weasyprint_page": 46,
-    "weavon_page": 50
+    "item": "Zenon of Alexandria",
+    "takumi_page": 53,
+    "weavon_page": 53
    },
    {
-    "item": "Marcus Tullius Cicero",
-    "weasyprint_page": 46,
-    "weavon_page": 50
+    "item": "Plebeian Artisan / Laborer",
+    "takumi_page": 56,
+    "weavon_page": 56
+   },
+   {
+    "item": "Stoic Philosopher (Advisor)",
+    "takumi_page": 56,
+    "weavon_page": 56
+   },
+   {
+    "item": "Epicurean Philosopher (Advisor)",
+    "takumi_page": 57,
+    "weavon_page": 56
+   },
+   {
+    "item": "Matrona (The Grande Dame)",
+    "takumi_page": 57,
+    "weavon_page": 57
+   },
+   {
+    "item": "Sicarius (Alley Assassin)",
+    "takumi_page": 57,
+    "weavon_page": 57
+   },
+   {
+    "item": "Street Tough / Collegia Thug",
+    "takumi_page": 57,
+    "weavon_page": 57
+   },
+   {
+    "item": "Bandit / Latro",
+    "takumi_page": 58,
+    "weavon_page": 58
+   },
+   {
+    "item": "Delator (Informer)",
+    "takumi_page": 58,
+    "weavon_page": 58
+   },
+   {
+    "item": "Pirate",
+    "takumi_page": 58,
+    "weavon_page": 58
+   },
+   {
+    "item": "Syndicate Factor",
+    "takumi_page": 58,
+    "weavon_page": 58
+   },
+   {
+    "item": "Bestiarius (Beast Hunter)",
+    "takumi_page": 59,
+    "weavon_page": 59
+   },
+   {
+    "item": "Gladiator (Murmillo)",
+    "takumi_page": 59,
+    "weavon_page": 59
+   },
+   {
+    "item": "Gladiator (Retiarius)",
+    "takumi_page": 59,
+    "weavon_page": 59
+   },
+   {
+    "item": "Lanista / Crime Boss",
+    "takumi_page": 59,
+    "weavon_page": 60
+   },
+   {
+    "item": "Auxiliary Archer",
+    "takumi_page": 60,
+    "weavon_page": 61
+   },
+   {
+    "item": "Centurion",
+    "takumi_page": 60,
+    "weavon_page": 61
+   },
+   {
+    "item": "Circus Faction Agent",
+    "takumi_page": 60,
+    "weavon_page": 60
+   },
+   {
+    "item": "Legionary",
+    "takumi_page": 60,
+    "weavon_page": 61
+   },
+   {
+    "item": "Urban Cohort / Vigil (City Watch)",
+    "takumi_page": 60,
+    "weavon_page": 61
+   },
+   {
+    "item": "Lictor",
+    "takumi_page": 61,
+    "weavon_page": 62
+   },
+   {
+    "item": "Praetorian Guardsman",
+    "takumi_page": 61,
+    "weavon_page": 62
+   },
+   {
+    "item": "Praetorian Prefect",
+    "takumi_page": 61,
+    "weavon_page": 62
+   },
+   {
+    "item": "Senator / Patrician",
+    "takumi_page": 61,
+    "weavon_page": 63
+   },
+   {
+    "item": "Mithraic Pater",
+    "takumi_page": 62,
+    "weavon_page": 64
+   },
+   {
+    "item": "Popularis Tribune (Demagogue)",
+    "takumi_page": 62,
+    "weavon_page": 63
+   },
+   {
+    "item": "Provincial Governor (Praetor)",
+    "takumi_page": 62,
+    "weavon_page": 64
+   },
+   {
+    "item": "Vestal Virgin",
+    "takumi_page": 62,
+    "weavon_page": 64
+   },
+   {
+    "item": "Barbarian Warlord",
+    "takumi_page": 63,
+    "weavon_page": 66
+   },
+   {
+    "item": "Barbarian Warrior",
+    "takumi_page": 63,
+    "weavon_page": 65
+   },
+   {
+    "item": "Dacian Falx-Wielder",
+    "takumi_page": 63,
+    "weavon_page": 65
+   },
+   {
+    "item": "Parthian Cataphract",
+    "takumi_page": 63,
+    "weavon_page": 65
+   },
+   {
+    "item": "Bear / Aurochs",
+    "takumi_page": 64,
+    "weavon_page": 67
+   },
+   {
+    "item": "Druid / Eastern Mystic",
+    "takumi_page": 64,
+    "weavon_page": 66
+   },
+   {
+    "item": "Hunting Mastiff / War Dog",
+    "takumi_page": 64,
+    "weavon_page": 66
+   },
+   {
+    "item": "Lion",
+    "takumi_page": 64,
+    "weavon_page": 67
+   },
+   {
+    "item": "War Elephant",
+    "takumi_page": 64,
+    "weavon_page": 67
    },
    {
     "item": "Gaius Julius Caesar",
-    "weasyprint_page": 47,
-    "weavon_page": 50
+    "takumi_page": 65,
+    "weavon_page": 68
+   },
+   {
+    "item": "Nemean Beast (Mythic Lion / Calydonian Boar)",
+    "takumi_page": 65,
+    "weavon_page": 67
    },
    {
     "item": "Gnaeus Pompeius Magnus",
-    "weasyprint_page": 47,
-    "weavon_page": 51
+    "takumi_page": 66,
+    "weavon_page": 68
+   },
+   {
+    "item": "Marcus Porcius Cato (the Younger)",
+    "takumi_page": 66,
+    "weavon_page": 69
+   },
+   {
+    "item": "Marcus Tullius Cicero",
+    "takumi_page": 66,
+    "weavon_page": 69
+   },
+   {
+    "item": "Publius Clodius Pulcher",
+    "takumi_page": 66,
+    "weavon_page": 69
    },
    {
     "item": "Gaius Marius",
-    "weasyprint_page": 48,
-    "weavon_page": 52
+    "takumi_page": 67,
+    "weavon_page": 70
    },
    {
     "item": "Lucius Cornelius Sulla",
-    "weasyprint_page": 48,
-    "weavon_page": 51
+    "takumi_page": 67,
+    "weavon_page": 70
    },
    {
     "item": "Marcus Antonius (Mark Antony)",
-    "weasyprint_page": 48,
-    "weavon_page": 52
+    "takumi_page": 67,
+    "weavon_page": 70
    },
    {
     "item": "Imperator Caesar Augustus",
-    "weasyprint_page": 49,
-    "weavon_page": 52
+    "takumi_page": 68,
+    "weavon_page": 71
+   },
+   {
+    "item": "Lucius Sergius Catilina",
+    "takumi_page": 77,
+    "weavon_page": 79
+   },
+   {
+    "item": "Gaius Verres",
+    "takumi_page": 78,
+    "weavon_page": 81
+   },
+   {
+    "item": "Gaius Turpilius Naso",
+    "takumi_page": 83,
+    "weavon_page": 86
+   },
+   {
+    "item": "Numisia Procula",
+    "takumi_page": 84,
+    "weavon_page": 87
+   },
+   {
+    "item": "Phileros",
+    "takumi_page": 84,
+    "weavon_page": 86
+   },
+   {
+    "item": "Aulus Didius Pollio",
+    "takumi_page": 85,
+    "weavon_page": 87
+   },
+   {
+    "item": "Publius Caesellius Varus",
+    "takumi_page": 92,
+    "weavon_page": 94
+   },
+   {
+    "item": "Aulus Fadius Crispinus",
+    "takumi_page": 93,
+    "weavon_page": 94
+   },
+   {
+    "item": "Publius Caesellius Eutychus",
+    "takumi_page": 93,
+    "weavon_page": 95
+   },
+   {
+    "item": "Theochrestos son of Philon",
+    "takumi_page": 94,
+    "weavon_page": 95
+   },
+   {
+    "item": "Aulus Plautius Venno",
+    "takumi_page": 102,
+    "weavon_page": 102
+   },
+   {
+    "item": "Gaius Titinius Calvus",
+    "takumi_page": 103,
+    "weavon_page": 102
+   },
+   {
+    "item": "Marcus Veturius Philo",
+    "takumi_page": 103,
+    "weavon_page": 103
+   },
+   {
+    "item": "Gnaeus Otacilius Eros",
+    "takumi_page": 104,
+    "weavon_page": 103
    }
   ],
   "table_fullwidth": [
    {
-    "item": "9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Price/Rarit",
-    "weasyprint_page": 16,
-    "weavon_page": 15
+    "item": "3col x 3row | Tier / Value / Scope / Examples",
+    "takumi_page": 27,
+    "weavon_page": 24
    },
    {
     "item": "6col x 8row | Armor / Shield / Soak / Def / Enc / HP / Price/Rarity",
-    "weasyprint_page": 17,
-    "weavon_page": 16
+    "takumi_page": 30,
+    "weavon_page": 27
+   },
+   {
+    "item": "9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Price/Rarit",
+    "takumi_page": 30,
+    "weavon_page": 27
    },
    {
     "item": "3col x 6row | Starting Dignitas / Who / Dignitas",
-    "weasyprint_page": 28,
-    "weavon_page": 31
+    "takumi_page": 36,
+    "weavon_page": 34
    },
    {
     "item": "3col x 10row | d10 / Desire (what they chase) / Fear (what they dread)",
-    "weasyprint_page": 29,
-    "weavon_page": 32
+    "takumi_page": 37,
+    "weavon_page": 36
    },
    {
     "item": "3col x 10row | d10 / Strength (what steadies them) / Flaw (what undoes them",
-    "weasyprint_page": 29,
-    "weavon_page": 33
+    "takumi_page": 37,
+    "weavon_page": 36
    },
    {
     "item": "4col x 4row | Audience / Size / Check difficulty / Strain threshold",
-    "weasyprint_page": 29,
-    "weavon_page": 33
+    "takumi_page": 38,
+    "weavon_page": 37
+   },
+   {
+    "item": "3col x 6row | d6 / Called in for the bill / Called in against the bill",
+    "takumi_page": 95,
+    "weavon_page": 97
    }
   ]
  }

@@ -1,0 +1,83 @@
+# Q6 — build time and CI footprint
+# base commit: 01e18c2 Restore two-column layout and margin sidebars after image merge
+# host: Linux 6.17.0-42-generic, 16 cpus
+
+## 1. Build time, warm, 3 runs each, same content.yaml
+
+### baseline = Takumi (current main):  make pdf
+    bun run src/render.tsx content.yaml 'dist/Gens Togata.pdf'
+    run 1: 14.29 s
+    run 2: 13.62 s
+    run 3: 13.94 s
+    mean : 13.95 s
+
+### candidate = weavon:  make weavon-pdf  (render.py projection + weavon build)
+    run 1: 0.93 s
+    run 2: 0.86 s
+    run 3: 0.84 s
+    mean : 0.88 s
+
+### the weavon layout step alone (excluding the render.py projection)
+    weavon build --target pdf, run 1: 0.31 s
+    weavon build --target pdf, run 2: 0.31 s
+    weavon build --target pdf, run 3: 0.30 s
+
+### all four weavon targets (pdf + epub + docx + html/search.json)
+    weavon build --target all: 0.31 s
+    outputs: book.docx book.epub book.pdf index.html search.json
+
+## 2. Toolchain footprint
+
+### what main needs today (after the Takumi migration, d5b0de0)
+    CI steps in .github/workflows/release.yml:
+            - uses: oven-sh/setup-bun@v2
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+            - uses: astral-sh/setup-uv@v6
+            - name: Type-check renderer
+              run: bun run typecheck
+            - name: Build PDFs and narration
+              run: |
+            - name: Publish GitHub Release (tag push, or auto patch on green main)
+              uses: softprops/action-gh-release@v2
+                tag_name: ${{ steps.version.outputs.version }}
+            - name: Upload build artifact (non-release runs)
+              uses: actions/upload-artifact@v4
+    $ bun install --frozen-lockfile
+      packages: 50 lockfile lines;  node_modules = 54M
+    $ grep -A6 '"dependencies"' package.json
+        "dependencies": {
+          "@fontsource/dejavu-sans": "^5.3.0",
+          "@fontsource/libre-baskerville": "^5.3.0",
+          "react": "^19.1.0",
+          "takumi-pdf": "^0.18.4",
+          "yaml": "^2.8.1"
+        },
+    NOTE: there is no apt step and no pip step on main any more.
+    $ git grep -il weasyprint origin/main -- .   -> 0 files
+    $ git grep -il 'libpango\|libharfbuzz' origin/main -- . -> 0 files
+
+### what weavon would need
+    binary         : /home/user/.local/bin/weavon
+    version        : weavon 0.2.0
+    size           : 14M (13695232 bytes), ELF 64-bit LSB pie executable, x86-64
+    dynamic deps   :
+      	linux-vdso.so.1 (0x00007eb1a70c3000)
+      	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007eb1a706a000)
+      	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007eb1a6f81000)
+      	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007eb1a5e00000)
+      	/lib64/ld-linux-x86-64.so.2 (0x00007eb1a70c5000)
+    install method : curl -fsSL https://weavon.org/install.sh | sh  -> ~/.local/bin
+    extra CI steps : one download step; no apt, no pip, no node_modules
+    BUT: the spike's weavon path still needs python + uv + ruamel.yaml to run
+         render.py (the content.yaml -> markdown projection), so it does not
+         remove a language runtime from CI, it adds a second one.
+
+## 3. Historical note (the comparison this card was originally written against)
+    The WeasyPrint pipeline measured in spike-notes/00-baseline.md at v0.20.0
+    cost 12 s apt (libpango/libpangocairo/libpangoft2/libharfbuzz0b/
+    libharfbuzz-subset0/fonts-dejavu-core, ~5.3 MB) + 4 s pip (14 packages,
+    66 MB) and 16.4 s of layout for a 52-page book.
+    Those packages are ALREADY GONE from main: commit d5b0de0 replaced the
+    whole renderer with Takumi, so 'what weavon would remove' is now measured
+    against bun + takumi-pdf, not against WeasyPrint.

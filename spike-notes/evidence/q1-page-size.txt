@@ -1,27 +1,32 @@
-# Q1 — page size, both engines
+# Q1 — page size, both engines, same content.yaml (base commit 01e18c2 / v0.20.20)
 
+$ git log --oneline -1 $(git merge-base HEAD origin/main)
+01e18c2 Restore two-column layout and margin sidebars after image merge
+
+## baseline = Takumi (make pdf on current main)
 $ pdfinfo "dist/Gens Togata.pdf" | grep -E 'Pages|Page size|Producer|Tagged|File size'
-Producer:        WeasyPrint 70.0
-Tagged:          no
-Pages:           52
+Producer:        takumi-pdf 0.18.4
+Tagged:          yes
+Pages:           113
 Page size:       396 x 612 pts
-File size:       541415 bytes
+File size:       1471826 bytes
 
+## candidate = weavon (make weavon-pdf)
 $ pdfinfo "dist/Gens Togata (weavon).pdf" | grep -E 'Pages|Page size|Producer|Tagged|File size'
 Producer:        Weavon Embedded PDF Engine
 Tagged:          yes
-Pages:           56
+Pages:           112
 Page size:       396 x 612 pts
-File size:       754347 bytes
+File size:       1231940 bytes
 
-# every page measured individually (MediaBox per page), not just page 1
-$ pdfinfo -f 1 -l 999 "dist/Gens Togata.pdf" | grep -c '396 x 612 pts'   # dist/Gens Togata.pdf
-52
-  distinct page sizes:
-    396 x 612 pts
-    541415 bytes
-$ pdfinfo -f 1 -l 999 "dist/Gens Togata (weavon).pdf" | grep -c '396 x 612 pts'   # dist/Gens Togata (weavon).pdf
-56
-  distinct page sizes:
-    396 x 612 pts
-    754347 bytes
+## every page measured individually, not just page 1
+$ pdfinfo -f 1 -l 999 "dist/Gens Togata.pdf" | grep 'size:' | sed 's/.*size: *//' | sort | uniq -c
+         1 1471826 bytes
+       113 396 x 612 pts
+$ pdfinfo -f 1 -l 999 "dist/Gens Togata (weavon).pdf" | grep 'size:' | sed 's/.*size: *//' | sort | uniq -c
+         1 1231940 bytes
+       112 396 x 612 pts
+
+VERDICT Q1: both engines hit 396 x 612 pt on every page.
+  weavon needs the geometry in the first chapter file's YAML front matter;
+  weavon.yaml rejects papersize/margin/fontsize as unknown keys (gap G6).

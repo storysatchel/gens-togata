@@ -1,0 +1,23 @@
+# Q2/Q4/Q5 — before/after page images at 150 dpi
+# before = takumi (current main)   after = weavon
+
+cover          takumi p1    weavon p1     Q4 cover: full-bleed cover page vs an inline title block on page 1 with a running head
+  side-by-side: spike-notes/evidence/img/sbs-cover.png
+toc            takumi p3    weavon p-     Q3 TOC: two-level contents with real page numbers vs no contents page at all
+  side-by-side: spike-notes/evidence/img/sbs-toc.png
+body-twocol    takumi p11   weavon p4     Q2 body: two-column justified prose + superscript endnote markers vs single column
+  side-by-side: spike-notes/evidence/img/sbs-body-twocol.png
+endnotes       takumi p13   weavon p6     Q4 endnote apparatus: the numbered NOTES block at the chapter end
+  side-by-side: spike-notes/evidence/img/sbs-endnotes.png
+sidebar        takumi p9    weavon p3     Q4 sidebar: tinted/ruled box vs a bare heading in the text flow
+  side-by-side: spike-notes/evidence/img/sbs-sidebar.png
+statblock      takumi p15   weavon p8     Q4 statblock: bordered card + reverse-video characteristics vs unframed text
+  side-by-side: spike-notes/evidence/img/sbs-statblock.png
+table-9col     takumi p30   weavon p27    Q2 full-width 9-column weapons table breaking out of the column flow
+  side-by-side: spike-notes/evidence/img/sbs-table-9col.png
+glyphs         takumi p21   weavon p17    Q4 dice glyph run: coloured Genesys glyphs vs spelled-out small-caps names
+  side-by-side: spike-notes/evidence/img/sbs-glyphs.png
+
+Commands used:
+  pdftoppm -r 150 -png -f N -l N '<pdf>' <out>
+  montage -label ... -tile 2x1 -geometry +12+12 before.png after.png sbs-<name>.png

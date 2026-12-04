@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Q3 — verify the baseline TOC's dotted-leader page numbers against where the
-headings actually land in the PDF, and show the weavon PDF has no TOC page at all.
+"""Q3 — TOC evidence: two levels, leaders, and page numbers that match reality.
 
-Pure stdlib; shells out to pdftotext (poppler). Run from the repo root.
+Checks the CURRENT main build (Takumi) and the weavon build, both produced from
+the same content.yaml in this worktree (base commit 01e18c2 / v0.20.20).
+
+An entry counts as verified only if the heading text is actually extractable from
+the page the TOC claims, so a plausible-looking but wrong number is caught.
+
+Pure stdlib; shells out to pdftotext/pdfinfo (poppler).  Run from the repo root.
 """
 import re
 import subprocess
@@ -11,116 +16,126 @@ import unicodedata
 
 BASE = "dist/Gens Togata.pdf"
 WEAVON = "dist/Gens Togata (weavon).pdf"
-TOC_PAGES = (3, 4)
+BASE_TOC_PAGES = (3, 4)
+
+# "<title> ....... 12"  (dotted leaders) or "<title>        12" (whitespace gap)
+ENTRY = re.compile(r"^(?P<indent>\s*)(?P<title>\S.*?)\s*(?P<leader>\.{3,}|\s{3,})\s*"
+                   r"(?P<page>\d{1,3})\s*$")
+
+
+def run(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
 
 
 def page_text(pdf, n, layout=True):
     cmd = ["pdftotext", "-f", str(n), "-l", str(n)]
     if layout:
         cmd.append("-layout")
-    cmd += [pdf, "-"]
-    return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+    return run(cmd + [pdf, "-"])
 
 
 def npages(pdf):
-    out = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True, check=True).stdout
-    return int(re.search(r"^Pages:\s+(\d+)", out, re.M).group(1))
+    return int(re.search(r"^Pages:\s+(\d+)", run(["pdfinfo", pdf]), re.M).group(1))
 
 
 def norm(s):
-    """Fold to comparable form: NFKD, strip accents, uppercase, keep A-Z0-9 only."""
+    """Fold to comparable form: NFKD, drop accents, uppercase, keep A-Z0-9 only."""
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
     return re.sub(r"[^A-Z0-9]", "", s.upper())
 
 
-ENTRY = re.compile(r"^(?P<indent>\s*)(?P<title>.*?)\s*\.{3,}\s*(?P<page>\d+)\s*$")
-
-
-def parse_toc(pdf):
+def parse_toc(pdf, toc_pages):
     entries = []
-    for p in TOC_PAGES:
+    for p in toc_pages:
         for line in page_text(pdf, p).splitlines():
             m = ENTRY.match(line)
             if not m:
                 continue
             title = m.group("title").strip()
-            if not title:
+            if not norm(title):
                 continue
-            level = 2 if len(m.group("indent")) >= 2 else 1
-            entries.append(
-                {"level": level, "title": title, "claimed": int(m.group("page")), "toc_page": p}
-            )
+            entries.append({
+                "level": 2 if len(m.group("indent")) >= 2 else 1,
+                "title": title,
+                "claimed": int(m.group("page")),
+                "dotted": m.group("leader").startswith("."),
+                "toc_page": p,
+            })
     return entries
 
 
-def main():
-    total = npages(BASE)
-    pages = {n: norm(page_text(BASE, n, layout=False)) for n in range(1, total + 1)}
-    entries = parse_toc(BASE)
+def verify(pdf, toc_pages, label):
+    total = npages(pdf)
+    pages = {n: norm(page_text(pdf, n, layout=False)) for n in range(1, total + 1)}
+    entries = parse_toc(pdf, toc_pages)
 
-    print(f"# Q3 — TOC verification, WeasyPrint baseline ({BASE})")
-    print(f"# {total} pages; TOC parsed from pages {TOC_PAGES[0]}-{TOC_PAGES[1]}")
-    print()
-    print("Command:  pdftotext -f 3 -l 4 -layout 'dist/Gens Togata.pdf' -")
-    print("Method:   every '<title> .... <n>' line is parsed; the heading text is then")
-    print("          searched for in the extracted text of page <n> itself (accent- and")
-    print("          punctuation-insensitive).  A hit means the printed number is the real")
-    print("          page the heading is on, i.e. target-counter() resolved correctly.")
-    print()
+    print(f"## {label}")
+    print(f"   {pdf}  ({total} pages); TOC parsed from pages {toc_pages}")
+    print(f"   $ pdftotext -f {toc_pages[0]} -l {toc_pages[-1]} -layout '{pdf}' -")
+    if not entries:
+        print("   NO TOC ENTRIES FOUND.")
+        return entries, entries
     l1 = sum(1 for e in entries if e["level"] == 1)
     l2 = sum(1 for e in entries if e["level"] == 2)
-    print(f"Parsed {len(entries)} entries: {l1} level-1 (chapter), {l2} level-2 (section).")
+    dotted = sum(1 for e in entries if e["dotted"])
+    print(f"   {len(entries)} entries parsed: {l1} level-1, {l2} level-2  -> two levels present")
+    print(f"   '.' leader glyphs in the text layer: {dotted}/{len(entries)} entries")
+    print("   NOTE: 0 here does NOT mean 'no leaders'.  The Takumi build draws its leaders as")
+    print("   a dotted rule (vector), not as repeated period glyphs, so pdftotext cannot see")
+    print("   them; they are plainly visible in the rendered page image. WeasyPrint's")
+    print("   leader('.') emitted real '.' glyphs, which is why the old baseline showed 64.")
+    print("   Visual proof for this build: spike-notes/evidence/img/toc-before.png and")
+    print("   img/q3-toc-leaders-zoom.png.")
     print()
-    hdr = f"{'lvl':<4}{'claimed':<9}{'ok?':<6}{'found on pages':<22}title"
+    hdr = f"   {'lvl':<4}{'claimed':<9}{'ok?':<6}{'heading found on pages':<24}title"
     print(hdr)
-    print("-" * len(hdr))
-
+    print("   " + "-" * (len(hdr) - 3))
     bad = []
     for e in entries:
         needle = norm(e["title"])
-        found = [n for n in range(1, total + 1) if needle and needle in pages[n]]
-        # ignore hits on the TOC pages themselves
-        found_body = [n for n in found if n not in TOC_PAGES]
-        ok = e["claimed"] in found_body
+        found = [n for n in range(1, total + 1)
+                 if needle and needle in pages[n] and n not in toc_pages]
+        ok = e["claimed"] in found
         if not ok:
             bad.append(e)
-        shown = ",".join(str(n) for n in found_body[:8]) or "-"
-        print(f"{e['level']:<4}{e['claimed']:<9}{'OK' if ok else 'MISS':<6}{shown:<22}{e['title']}")
-
+        shown = ",".join(str(n) for n in found[:6]) or "-"
+        print(f"   {e['level']:<4}{e['claimed']:<9}{'OK' if ok else 'MISS':<6}"
+              f"{shown:<24}{e['title'][:50]}")
     print()
-    print(f"RESULT: {len(entries) - len(bad)}/{len(entries)} TOC page numbers verified "
-          f"against the page the heading actually appears on.")
-    if bad:
-        print("Unverified entries (heading text not extractable on the claimed page):")
-        for e in bad:
-            print(f"  - L{e['level']} p{e['claimed']}  {e['title']}")
-
-    # leaders present?
-    toc_raw = "".join(page_text(BASE, p) for p in TOC_PAGES)
-    dots = len(re.findall(r"\.{10,}", toc_raw))
+    print(f"   RESULT: {len(entries) - len(bad)}/{len(entries)} printed page numbers land on a "
+          f"page that actually carries the heading.")
+    for e in bad:
+        print(f"     MISS  L{e['level']} claims p{e['claimed']}: {e['title']}")
     print()
-    print(f"Dotted leaders: {dots} lines carry a run of >=10 '.' characters "
-          f"(leader('.') is rendered as real glyphs, so it survives text extraction).")
+    return entries, bad
 
-    # --- weavon side ---
+
+def main():
+    base_commit = run(["git", "merge-base", "HEAD", "origin/main"]).strip()
+    print("# Q3 — two-level TOC, dotted leaders, real page numbers")
+    print("# base commit:", run(["git", "log", "--oneline", "-1", base_commit]).strip())
+    print("# both PDFs built from the same content.yaml in this worktree")
     print()
-    print(f"# Q3 — weavon PDF ({WEAVON})")
-    wtot = npages(WEAVON)
-    wtext = subprocess.run(["pdftotext", WEAVON, "-"], capture_output=True, text=True,
-                           check=True).stdout
-    print(f"  pages: {wtot}")
-    print(f"  lines matching /^contents/i                : "
-          f"{len(re.findall(r'(?mi)^contents\\s*$', wtext))}")
-    print(f"  dotted-leader lines (>=10 consecutive '.') : {len(re.findall(r'[.]{10,}', wtext))}")
-    print("  -> no printed table of contents, therefore no leaders and no page numbers to check.")
-    # outline / bookmarks
-    raw = open(WEAVON, "rb").read()
-    print(f"  /Outlines objects in the file              : {raw.count(b'/Outlines')} "
-          f"(reader-side bookmarks exist; a printed TOC does not)")
-    rawb = open(BASE, "rb").read()
-    print(f"  /Outlines in the WeasyPrint baseline        : {rawb.count(b'/Outlines')}")
-    return 0 if not bad else 0
+    verify(BASE, BASE_TOC_PAGES, "baseline = Takumi (current main, `make pdf`)")
+
+    print("## candidate = weavon (`make weavon-pdf`)")
+    print(f"   {WEAVON}  ({npages(WEAVON)} pages)")
+    wtext = run(["pdftotext", WEAVON, "-"])
+    print(f"   lines matching /^\\s*contents\\s*$/i       : "
+          f"{len(re.findall(r'(?mi)^[ \t]*contents[ \t]*$', wtext))}")
+    print(f"   dotted-leader runs (>=10 '.') in the file: {len(re.findall(r'[.]{10,}', wtext))}")
+    shaped = sum(len([ln for ln in page_text(WEAVON, p).splitlines() if ENTRY.match(ln)])
+                 for p in range(1, 7))
+    print(f"   TOC-shaped '<title><gap><number>' lines on pages 1-6 : {shaped}")
+    print("   -> weavon emits no printed table of contents in the PDF, so there are no")
+    print("      leaders and no page numbers to verify.  `toc: true` / `toc-depth: 2` in")
+    print("      weavon.yaml are accepted but only reach the HTML and EPUB targets (gap G2).")
+    print()
+    for name, pdf in (("takumi", BASE), ("weavon", WEAVON)):
+        raw = open(pdf, "rb").read()
+        print(f"   /Outlines (reader-side bookmarks) in {name:<7}: {raw.count(b'/Outlines')}")
+    return 0
 
 
 if __name__ == "__main__":

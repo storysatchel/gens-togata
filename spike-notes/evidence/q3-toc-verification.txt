@@ -1,89 +1,132 @@
-# Q3 — TOC verification, WeasyPrint baseline (dist/Gens Togata.pdf)
-# 52 pages; TOC parsed from pages 3-4
+# Q3 — two-level TOC, dotted leaders, real page numbers
+# base commit: 01e18c2 Restore two-column layout and margin sidebars after image merge
+# both PDFs built from the same content.yaml in this worktree
 
-Command:  pdftotext -f 3 -l 4 -layout 'dist/Gens Togata.pdf' -
-Method:   every '<title> .... <n>' line is parsed; the heading text is then
-          searched for in the extracted text of page <n> itself (accent- and
-          punctuation-insensitive).  A hit means the printed number is the real
-          page the heading is on, i.e. target-counter() resolved correctly.
+## baseline = Takumi (current main, `make pdf`)
+   dist/Gens Togata.pdf  (113 pages); TOC parsed from pages (3, 4)
+   $ pdftotext -f 3 -l 4 -layout 'dist/Gens Togata.pdf' -
+   100 entries parsed: 10 level-1, 90 level-2  -> two levels present
+   '.' leader glyphs in the text layer: 0/100 entries
+   NOTE: 0 here does NOT mean 'no leaders'.  The Takumi build draws its leaders as
+   a dotted rule (vector), not as repeated period glyphs, so pdftotext cannot see
+   them; they are plainly visible in the rendered page image. WeasyPrint's
+   leader('.') emitted real '.' glyphs, which is why the old baseline showed 64.
+   Visual proof for this build: spike-notes/evidence/img/toc-before.png and
+   img/q3-toc-leaders-zoom.png.
 
-Parsed 64 entries: 14 level-1 (chapter), 50 level-2 (section).
+   lvl claimed  ok?   heading found on pages  title
+   ------------------------------------------------
+   1   5        OK    5,11,25,27,41           INTRODUCTION
+   2   6        OK    6                       Welcome to Gens Togata
+   2   6        OK    1,6                     Roleplaying in Imperial Rome
+   2   6        OK    6                       What is this book, and how do I use it?
+   2   6        OK    6                       What is the Gens Togata setting?
+   2   7        OK    7                       What will I find in this book?
+   2   7        OK    7                       Can I use this to make my own historical setting?
+   2   7        OK    7                       What Rome Looked Like
+   2   11       OK    11                      A World Run on Status
+   2   11       OK    6,11,12,69,70,71        Slavery
+   2   11       OK    7,11,12,16,27,37        Patronage
+   2   11       OK    11,19,36,40,43,48       The Law
+   2   11       OK    11,13,19,21,32,34       The Crowd
+   2   12       OK    12                      Technology
+   2   12       OK    12                      Religion in the Empire
+   2   12       OK    12                      Adventures in the Eternal City
+   2   12       OK    12,18,63                Beyond the Frontier
+   2   13       OK    6,13                    Setting Rules
+   2   13       OK    13,18                   Species
+   1   14       OK    7,14                    CHAPTER 1: CHARACTER CREATION
+   2   14       OK    14                      Creating Your Character
+   2   14       OK    14                      Step 1: Determine Background
+   2   14       OK    14                      Step 2: Select a Character Archetype
+   2   16       OK    14,16                   Step 3: Choose a Career
+   2   18       OK    18                      New Skills
+   2   18       OK    15,16,17,18,19,20       Knowledge (Rome)
+   2   18       OK    16,17,18,19,38,40       Knowledge (Law)
+   2   19       OK    17,18,19,20,26,39       Knowledge (the Gods)
+   2   19       OK    17,18,19,21,52,60       Knowledge (Warfare)
+   2   19       OK    19,36                   New Talents
+   2   19       OK    19,20                   Tier 1
+   2   20       OK    20,21                   Tier 2
+   2   21       OK    21                      Tier 3
+   2   21       OK    21,22                   Tier 4
+   2   22       OK    22                      Tier 5
+   2   22       OK    14,22                   Step 6: Determine Status & Favors
+   2   23       OK    23                      Factions & Roman Orders
+   2   23       OK    23                      Financial & Commercial Syndicates (Societates Publ
+   2   24       OK    24                      Neighborhood Wards & Urban Associations (Vici, Com
+   2   25       OK    25                      Spectacle Enterprises & Circus Factions (Factiones
+   2   25       OK    25                      Civic Priesthoods & Sacred Colleges (Collegia Sace
+   2   26       OK    26                      Foreign Enclaves, Mystery Cults, and Dissident Cel
+   2   27       OK    27                      Aristocratic Patronage Blocs & Senatorial Factions
+   1   28       OK    7,28                    CHAPTER 2: EQUIPMENT AND VEHICLES
+   2   28       OK    28                      The Economy of Rome
+   2   28       OK    28                      Acquiring Goods & Favor Economy
+   2   29       OK    7,14,29,30,34,43        Weapons
+   2   29       OK    29,30                   Armor & Shields
+   2   30       OK    30                      Arms & Armor of Quality
+   2   31       OK    31,33                   Gear & Tools
+   2   32       OK    7,32                    Social Instruments
+   2   34       OK    34                      Beasts & Vehicles
+   1   36       OK    7,22,36                 CHAPTER 3: THE THEATER OF POWER
+   2   36       OK    36                      The Arena of Status
+   2   36       OK    36                      Dignitas & Auctoritas: The Reputation Economy
+   2   37       OK    7,14,37                 Roman Motivations
+   2   37       OK    37                      Oratory: The Set-Piece Speech
+   2   39       OK    39                      The Senate: A Contest of Blocs
+   2   40       OK    40                      The Courtroom: Advocacy
+   2   40       OK    40,95                   The Salutatio & the Favor Economy
+   2   41       OK    41                      Convivium and Elections
+   1   43       OK    7,43                    CHAPTER 4: THE ROMAN WORLD
+   2   43       OK    43                      Rome: The Eternal City
+   2   43       OK    43                      The Districts of Rome
+   2   50       OK    50                      Italy and the Heartlands
+   2   51       OK    51                      The Provinces of the Empire
+   2   53       OK    12,16,53,70             Beyond the Limes
+   2   54       OK    54                      Dramatis Personae
+   1   56       OK    7,54,56                 CHAPTER 5: ADVERSARIES
+   2   56       OK    56                      Citizens and Plebeians
+   2   57       OK    57                      Criminals and the Underworld
+   2   59       OK    59                      The Gladiators and the Arena
+   2   60       OK    60                      Soldiers and Legionaries
+   2   61       OK    61                      Elites and Magistrates
+   2   63       OK    63                      Enemies Beyond the Frontier
+   2   64       OK    64                      Creatures of the Empire and Myth
+   2   65       OK    56,65                   Historical Nemeses
+   1   69       OK    7,69                    CHAPTER 6: THE GAME MASTER
+   2   69       OK    69                      Depicting Life in Imperial Rome
+   2   69       OK    69                      A Living World
+   2   70       OK    70                      Choosing a Campaign Frame
+   2   70       OK    70                      Status Is the Real Rulebook
+   2   71       OK    13,71                   Dialing the Supernatural
+   2   71       OK    71                      The Arena and the Races
+   2   71       OK    71                      Competing Factions in One Room
+   2   72       OK    72                      Roman Adventure Builder
+   2   76       OK    76                      Starter Scenarios
+   2   76       OK    76                      I. The Enemy Within
+   2   77       OK    77                      II. The Trial of the Governor
+   2   78       OK    78                      III. The City Burns
+   2   79       OK    79                      IV. The Lightning Girl
+   2   85       OK    85                      V. Before the Verdict
+   2   94       OK    94                      VI. The Veto
+   1   108      OK    7,108                   A ppendices
+   1   109      OK    109                     APPENDIX I: LEXICON
+   1   111      OK    111                     APPENDIX II: SOURCES & RESOURCES
+   2   111      OK    111                     Primary Sources (the Ancient Voices)
+   2   111      OK    111                     Modern Scholarship
+   2   112      OK    112                     Further Reading by Topic
+   2   112      OK    112                     Digital Tools & Resources
 
-lvl claimed  ok?   found on pages        title
-----------------------------------------------
-1   5        OK    5,6,31                INTRODUCTION
-1   6        OK    5,6                   SETTING OVERVIEW
-2   6        OK    6                     A World Run on Status
-2   6        OK    5,6,38                Slavery
-2   6        OK    6,29,37,38,47         Patronage
-2   6        OK    6,11,23,28,31,32,50   The Law
-2   6        OK    6,7,11,14,19,20,29,30 The Crowd
-2   6        OK    6                     Technology Level
-2   7        OK    7                     Major Factions & Powers
-2   7        OK    7,10                  Species
-1   8        OK    5,8                   CHAPTER 1: CHARACTER CREATION
-2   8        OK    5,7,8                 Archetypes
-2   9        OK    5,7,8,9,10,13,14,45   Careers
-1   11       OK    11                    NEW SKILLS
-2   11       OK    8,10,11,13,14,23,24,26Knowledge (Rome)
-2   11       OK    10,11,23,26,27,29,31,34Knowledge (Law)
-2   11       OK    10,11,12,25,26,27,30,31Knowledge (the Gods)
-1   13       OK    5,13,28               NEW TALENTS
-2   13       OK    13                    Tier 1
-2   13       OK    13,14                 Tier 2
-2   14       OK    14                    Tier 3
-2   14       OK    14                    Tier 4
-2   14       OK    14,15                 Tier 5
-1   16       OK    5,16                  CHAPTER 2: GEAR AND VEHICLES
-2   16       OK    16,17,20,23,39,42     Weapons
-2   16       OK    16                    Armor & Shields
-2   17       OK    17                    Arms & Armor of Quality
-2   17       OK    17,19                 Gear & Tools
-2   18       OK    18                    Social Gear & Traits
-2   20       OK    20                    Beasts & Vehicles
-1   22       OK    5,22,25,28,32,35      ADVERSARIES
-2   22       OK    22                    The State & the Legions
-2   23       OK    23                    The Arena & the Underworld
-2   24       OK    24                    Enemies of Rome
-2   25       OK    25                    Beasts of the Arena & the Wild
-2   25       OK    25                    Adversaries of the Forum
-1   28       OK    8,28,32,33,46         THE THEATER OF POWER
-2   28       OK    28                    Dignitas & Auctoritas: The Reputation Economy
-2   28       OK    28                    Roman Motivations
-2   29       OK    29                    Oratory: The Set-Piece Speech
-2   30       OK    30                    The Senate: A Contest of Blocs
-2   31       OK    31                    The Courtroom: Advocacy
-2   31       OK    31                    The Salutatio & the Favor Economy
-1   32       OK    32                    STARTER SCENARIOS
-2   32       OK    32                    I. The Enemy Within
-2   33       OK    33                    II. The Trial of the Governor
-2   34       OK    34                    III. The City Burns
-1   36       OK    5,36                  RUNNING IMPERIAL ROME
-2   36       OK    36                    Choosing a Campaign Frame
-2   36       OK    36                    Status Is the Real Rulebook
-2   36       OK    36,50                 Patron and Client
-2   37       OK    37                    Story Points as the Will of the Gods
-2   37       OK    37,41                 The Arena & the Races
-2   37       OK    37                    Keeping It Roman
-2   37       OK    37                    Sources & Further Reading
-1   39       OK    39                    A GAZETTEER OF THE ROMAN WORLD
-2   39       OK    39                    The City: Regiones & Quarters
-2   42       OK    42                    The Provinces of the Empire
-1   46       OK    46                    DRAMATIS PERSONAE
-1   50       OK    50                    COMMON TERMS
-1   51       OK    51                    APPENDIX: SOURCES & RESOURCES
-2   51       OK    51                    Primary Sources (the Ancient Voices)
-2   51       OK    51                    Modern Scholarship
-2   52       OK    52                    Digital Tools & Resources
+   RESULT: 100/100 printed page numbers land on a page that actually carries the heading.
 
-RESULT: 64/64 TOC page numbers verified against the page the heading actually appears on.
+## candidate = weavon (`make weavon-pdf`)
+   dist/Gens Togata (weavon).pdf  (112 pages)
+   lines matching /^\s*contents\s*$/i       : 0
+   dotted-leader runs (>=10 '.') in the file: 0
+   TOC-shaped '<title><gap><number>' lines on pages 1-6 : 6
+   -> weavon emits no printed table of contents in the PDF, so there are no
+      leaders and no page numbers to verify.  `toc: true` / `toc-depth: 2` in
+      weavon.yaml are accepted but only reach the HTML and EPUB targets (gap G2).
 
-Dotted leaders: 64 lines carry a run of >=10 '.' characters (leader('.') is rendered as real glyphs, so it survives text extraction).
-
-# Q3 — weavon PDF (dist/Gens Togata (weavon).pdf)
-  pages: 56
-  lines matching /^contents/i                : 0
-  dotted-leader lines (>=10 consecutive '.') : 0
-  -> no printed table of contents, therefore no leaders and no page numbers to check.
-  /Outlines objects in the file              : 2 (reader-side bookmarks exist; a printed TOC does not)
-  /Outlines in the WeasyPrint baseline        : 0
+   /Outlines (reader-side bookmarks) in takumi : 2
+   /Outlines (reader-side bookmarks) in weavon : 2
