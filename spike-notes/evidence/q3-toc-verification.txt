@@ -1,0 +1,89 @@
+# Q3 — TOC verification, WeasyPrint baseline (dist/Gens Togata.pdf)
+# 52 pages; TOC parsed from pages 3-4
+
+Command:  pdftotext -f 3 -l 4 -layout 'dist/Gens Togata.pdf' -
+Method:   every '<title> .... <n>' line is parsed; the heading text is then
+          searched for in the extracted text of page <n> itself (accent- and
+          punctuation-insensitive).  A hit means the printed number is the real
+          page the heading is on, i.e. target-counter() resolved correctly.
+
+Parsed 64 entries: 14 level-1 (chapter), 50 level-2 (section).
+
+lvl claimed  ok?   found on pages        title
+----------------------------------------------
+1   5        OK    5,6,31                INTRODUCTION
+1   6        OK    5,6                   SETTING OVERVIEW
+2   6        OK    6                     A World Run on Status
+2   6        OK    5,6,38                Slavery
+2   6        OK    6,29,37,38,47         Patronage
+2   6        OK    6,11,23,28,31,32,50   The Law
+2   6        OK    6,7,11,14,19,20,29,30 The Crowd
+2   6        OK    6                     Technology Level
+2   7        OK    7                     Major Factions & Powers
+2   7        OK    7,10                  Species
+1   8        OK    5,8                   CHAPTER 1: CHARACTER CREATION
+2   8        OK    5,7,8                 Archetypes
+2   9        OK    5,7,8,9,10,13,14,45   Careers
+1   11       OK    11                    NEW SKILLS
+2   11       OK    8,10,11,13,14,23,24,26Knowledge (Rome)
+2   11       OK    10,11,23,26,27,29,31,34Knowledge (Law)
+2   11       OK    10,11,12,25,26,27,30,31Knowledge (the Gods)
+1   13       OK    5,13,28               NEW TALENTS
+2   13       OK    13                    Tier 1
+2   13       OK    13,14                 Tier 2
+2   14       OK    14                    Tier 3
+2   14       OK    14                    Tier 4
+2   14       OK    14,15                 Tier 5
+1   16       OK    5,16                  CHAPTER 2: GEAR AND VEHICLES
+2   16       OK    16,17,20,23,39,42     Weapons
+2   16       OK    16                    Armor & Shields
+2   17       OK    17                    Arms & Armor of Quality
+2   17       OK    17,19                 Gear & Tools
+2   18       OK    18                    Social Gear & Traits
+2   20       OK    20                    Beasts & Vehicles
+1   22       OK    5,22,25,28,32,35      ADVERSARIES
+2   22       OK    22                    The State & the Legions
+2   23       OK    23                    The Arena & the Underworld
+2   24       OK    24                    Enemies of Rome
+2   25       OK    25                    Beasts of the Arena & the Wild
+2   25       OK    25                    Adversaries of the Forum
+1   28       OK    8,28,32,33,46         THE THEATER OF POWER
+2   28       OK    28                    Dignitas & Auctoritas: The Reputation Economy
+2   28       OK    28                    Roman Motivations
+2   29       OK    29                    Oratory: The Set-Piece Speech
+2   30       OK    30                    The Senate: A Contest of Blocs
+2   31       OK    31                    The Courtroom: Advocacy
+2   31       OK    31                    The Salutatio & the Favor Economy
+1   32       OK    32                    STARTER SCENARIOS
+2   32       OK    32                    I. The Enemy Within
+2   33       OK    33                    II. The Trial of the Governor
+2   34       OK    34                    III. The City Burns
+1   36       OK    5,36                  RUNNING IMPERIAL ROME
+2   36       OK    36                    Choosing a Campaign Frame
+2   36       OK    36                    Status Is the Real Rulebook
+2   36       OK    36,50                 Patron and Client
+2   37       OK    37                    Story Points as the Will of the Gods
+2   37       OK    37,41                 The Arena & the Races
+2   37       OK    37                    Keeping It Roman
+2   37       OK    37                    Sources & Further Reading
+1   39       OK    39                    A GAZETTEER OF THE ROMAN WORLD
+2   39       OK    39                    The City: Regiones & Quarters
+2   42       OK    42                    The Provinces of the Empire
+1   46       OK    46                    DRAMATIS PERSONAE
+1   50       OK    50                    COMMON TERMS
+1   51       OK    51                    APPENDIX: SOURCES & RESOURCES
+2   51       OK    51                    Primary Sources (the Ancient Voices)
+2   51       OK    51                    Modern Scholarship
+2   52       OK    52                    Digital Tools & Resources
+
+RESULT: 64/64 TOC page numbers verified against the page the heading actually appears on.
+
+Dotted leaders: 64 lines carry a run of >=10 '.' characters (leader('.') is rendered as real glyphs, so it survives text extraction).
+
+# Q3 — weavon PDF (dist/Gens Togata (weavon).pdf)
+  pages: 56
+  lines matching /^contents/i                : 0
+  dotted-leader lines (>=10 consecutive '.') : 0
+  -> no printed table of contents, therefore no leaders and no page numbers to check.
+  /Outlines objects in the file              : 2 (reader-side bookmarks exist; a printed TOC does not)
+  /Outlines in the WeasyPrint baseline        : 0

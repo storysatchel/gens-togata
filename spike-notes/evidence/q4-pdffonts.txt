@@ -1,0 +1,24 @@
+# Q4 — embedded fonts, both engines
+
+$ pdffonts "dist/Gens Togata.pdf"
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+KTGASA+DejaVu-Serif-Bold             CID TrueType      Identity-H       yes yes yes    438  0
+BAWKYD+DejaVu-Serif                  CID TrueType      Identity-H       yes yes yes    442  0
+ZQSDIT+DejaVu-Serif-Italic           CID TrueType      Identity-H       yes yes yes    446  0
+WZXFVY+DejaVu-Serif-Bold-Small-Caps  CID TrueType      Identity-H       yes yes yes    450  0
+YVKGEF+DejaVu-Serif-Bold-Italic      CID TrueType      Identity-H       yes yes yes    454  0
+JDPLLM+Genesys                       CID TrueType      Identity-H       yes yes yes    458  0
+ECYXMQ+WenQuanYi-Zen-Hei-Medium      CID TrueType      Identity-H       yes yes yes    462  0
+
+$ pdffonts "dist/Gens Togata (weavon).pdf"
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+VLLYJR+Arimo-Bold                    CID TrueType      Identity-H       yes yes yes    256  0
+DLKDDP+Arimo-Regular                 CID TrueType      Identity-H       yes yes yes    261  0
+DLKDDP+Arimo-Regular-Oblique         CID TrueType      Identity-H       yes yes yes    264  0
+VLLYJR+Arimo-Bold-Oblique            CID TrueType      Identity-H       yes yes yes    267  0
+
+# acceptance signal: a subset-tagged +Genesys face
+$ pdffonts "dist/Gens Togata.pdf" | grep -ci genesys  -> 1
+$ pdffonts "dist/Gens Togata (weavon).pdf" | grep -ci genesys  -> 0

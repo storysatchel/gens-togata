@@ -1,0 +1,27 @@
+# Q1 — page size, both engines
+
+$ pdfinfo "dist/Gens Togata.pdf" | grep -E 'Pages|Page size|Producer|Tagged|File size'
+Producer:        WeasyPrint 70.0
+Tagged:          no
+Pages:           52
+Page size:       396 x 612 pts
+File size:       541415 bytes
+
+$ pdfinfo "dist/Gens Togata (weavon).pdf" | grep -E 'Pages|Page size|Producer|Tagged|File size'
+Producer:        Weavon Embedded PDF Engine
+Tagged:          yes
+Pages:           56
+Page size:       396 x 612 pts
+File size:       754347 bytes
+
+# every page measured individually (MediaBox per page), not just page 1
+$ pdfinfo -f 1 -l 999 "dist/Gens Togata.pdf" | grep -c '396 x 612 pts'   # dist/Gens Togata.pdf
+52
+  distinct page sizes:
+    396 x 612 pts
+    541415 bytes
+$ pdfinfo -f 1 -l 999 "dist/Gens Togata (weavon).pdf" | grep -c '396 x 612 pts'   # dist/Gens Togata (weavon).pdf
+56
+  distinct page sizes:
+    396 x 612 pts
+    754347 bytes
