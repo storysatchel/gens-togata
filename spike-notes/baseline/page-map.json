@@ -1,0 +1,584 @@
+{
+ "h1_chapter_opening": [
+  [
+   5,
+   "Introduction"
+  ],
+  [
+   6,
+   "Setting Overview"
+  ],
+  [
+   8,
+   "Chapter 1: Character Creation"
+  ],
+  [
+   11,
+   "New Skills"
+  ],
+  [
+   13,
+   "New Talents"
+  ],
+  [
+   16,
+   "Chapter 2: Gear and Vehicles"
+  ],
+  [
+   22,
+   "Adversaries"
+  ],
+  [
+   28,
+   "The Theater of Power"
+  ],
+  [
+   32,
+   "Starter Scenarios"
+  ],
+  [
+   36,
+   "Running Imperial Rome"
+  ],
+  [
+   39,
+   "A Gazetteer of the Roman World"
+  ],
+  [
+   46,
+   "Dramatis Personae"
+  ],
+  [
+   50,
+   "Common Terms"
+  ],
+  [
+   51,
+   "Appendix: Sources & Resources"
+  ]
+ ],
+ "sidebar": [
+  [
+   5,
+   "A Note on Slavery and History"
+  ],
+  [
+   7,
+   "Dialing the Supernatural"
+  ],
+  [
+   7,
+   "The Edge of the World: Serica"
+  ],
+  [
+   8,
+   "Archetype and Career Are Independent"
+  ],
+  [
+   21,
+   "Siege Engines"
+  ],
+  [
+   37,
+   "The Thin Empire"
+  ],
+  [
+   42,
+   "The Pomerium: Rome's Sacred Line"
+  ]
+ ],
+ "endnote_markers": [
+  [
+   6,
+   "1 marker(s): Birth set the baseline, not achievement. At t"
+  ],
+  [
+   6,
+   "1 marker(s): Roman law did not pretend to treat everyone a"
+  ],
+  [
+   6,
+   "1 marker(s): The city of Rome held perhaps a million peopl"
+  ],
+  [
+   6,
+   "3 marker(s): Slaves were property, \u201clooked upon in law as "
+  ]
+ ],
+ "smallcaps_tags": [
+  [
+   7,
+   "['Mythic']"
+  ],
+  [
+   37,
+   "['Fated']"
+  ]
+ ],
+ "endnotes_block": [
+  [
+   7,
+   "Setting Overview: 7 notes"
+  ]
+ ],
+ "h2_banner": [
+  [
+   5,
+   "Chapter 1: Character Creation -> Archetypes"
+  ],
+  [
+   5,
+   "Chapter 1: Character Creation -> Careers"
+  ]
+ ],
+ "statblock": [
+  [
+   8,
+   "Equestrian (chars=True, fields=6)"
+  ],
+  [
+   8,
+   "Patrician (chars=True, fields=6)"
+  ],
+  [
+   8,
+   "Plebeian (chars=True, fields=6)"
+  ],
+  [
+   9,
+   "Barbarian (chars=True, fields=6)"
+  ],
+  [
+   9,
+   "Freedman (chars=True, fields=6)"
+  ],
+  [
+   9,
+   "Provincial (chars=True, fields=6)"
+  ],
+  [
+   9,
+   "Slave (chars=True, fields=7)"
+  ],
+  [
+   20,
+   "Liburnian (Light Galley) (chars=False, fields=13)"
+  ],
+  [
+   20,
+   "Racing Chariot (Biga / Quadriga) (chars=False, fields=14)"
+  ],
+  [
+   20,
+   "Travel Carriage & Ox-Cart (Raeda / Plaustrum) (chars=False, fields=12)"
+  ],
+  [
+   20,
+   "Trireme (War Galley) (chars=False, fields=12)"
+  ],
+  [
+   21,
+   "Merchantman (Corbita) (chars=False, fields=12)"
+  ],
+  [
+   21,
+   "Warhorse / Riding Horse (chars=False, fields=10)"
+  ],
+  [
+   22,
+   "Auxiliary Archer (chars=True, fields=2)"
+  ],
+  [
+   22,
+   "Centurion (chars=True, fields=3)"
+  ],
+  [
+   22,
+   "Legionary (chars=True, fields=3)"
+  ],
+  [
+   22,
+   "Praetorian Guardsman (chars=True, fields=3)"
+  ],
+  [
+   22,
+   "Urban Cohort / Vigil (City Watch) (chars=True, fields=3)"
+  ],
+  [
+   23,
+   "Gladiator (Murmillo) (chars=True, fields=3)"
+  ],
+  [
+   23,
+   "Gladiator (Retiarius) (chars=True, fields=3)"
+  ],
+  [
+   23,
+   "Lictor (chars=True, fields=4)"
+  ],
+  [
+   23,
+   "Praetorian Prefect (chars=True, fields=4)"
+  ],
+  [
+   23,
+   "Senator / Patrician (chars=True, fields=4)"
+  ],
+  [
+   24,
+   "Bandit / Latro (chars=True, fields=4)"
+  ],
+  [
+   24,
+   "Barbarian Warrior (chars=True, fields=3)"
+  ],
+  [
+   24,
+   "Lanista / Crime Boss (chars=True, fields=4)"
+  ],
+  [
+   24,
+   "Parthian Cataphract (chars=True, fields=4)"
+  ],
+  [
+   24,
+   "Pirate (chars=True, fields=3)"
+  ],
+  [
+   24,
+   "Street Tough / Collegia Thug (chars=True, fields=2)"
+  ],
+  [
+   25,
+   "Barbarian Warlord (chars=True, fields=4)"
+  ],
+  [
+   25,
+   "Bear / Aurochs (chars=True, fields=3)"
+  ],
+  [
+   25,
+   "Druid / Eastern Mystic (chars=True, fields=4)"
+  ],
+  [
+   25,
+   "Lion (chars=True, fields=3)"
+  ],
+  [
+   25,
+   "War Elephant (chars=True, fields=3)"
+  ],
+  [
+   26,
+   "Delator (Informer) (chars=True, fields=5)"
+  ],
+  [
+   26,
+   "Matrona (The Grande Dame) (chars=True, fields=5)"
+  ],
+  [
+   26,
+   "Popularis Tribune (Demagogue) (chars=True, fields=5)"
+  ],
+  [
+   26,
+   "Stoic Philosopher (Advisor) (chars=True, fields=6)"
+  ],
+  [
+   27,
+   "Epicurean Philosopher (Advisor) (chars=True, fields=4)"
+  ],
+  [
+   27,
+   "Vestal Virgin (chars=True, fields=4)"
+  ],
+  [
+   33,
+   "Lucius Sergius Catilina (chars=True, fields=5)"
+  ],
+  [
+   34,
+   "Gaius Verres (chars=True, fields=4)"
+  ],
+  [
+   39,
+   "Caecilia Attica (chars=True, fields=4)"
+  ],
+  [
+   40,
+   "Hyacinthus (chars=True, fields=4)"
+  ],
+  [
+   40,
+   "Rufio Scaeva (chars=True, fields=4)"
+  ],
+  [
+   41,
+   "Hermogenes (chars=True, fields=4)"
+  ],
+  [
+   41,
+   "Tha\u00efs of the Iseum (chars=True, fields=4)"
+  ],
+  [
+   41,
+   "Verax the Thracian (chars=True, fields=4)"
+  ],
+  [
+   42,
+   "Eutyches the Green (chars=True, fields=4)"
+  ],
+  [
+   42,
+   "Fortunata (chars=True, fields=4)"
+  ],
+  [
+   43,
+   "Zenon of Alexandria (chars=True, fields=4)"
+  ],
+  [
+   44,
+   "Esico (chars=True, fields=4)"
+  ],
+  [
+   44,
+   "Lucius Petronius (chars=True, fields=4)"
+  ],
+  [
+   44,
+   "Zabdibel of Palmyra (chars=True, fields=4)"
+  ],
+  [
+   46,
+   "Marcus Porcius Cato (the Younger) (chars=True, fields=5)"
+  ],
+  [
+   46,
+   "Marcus Tullius Cicero (chars=True, fields=5)"
+  ],
+  [
+   47,
+   "Gaius Julius Caesar (chars=True, fields=5)"
+  ],
+  [
+   47,
+   "Gnaeus Pompeius Magnus (chars=True, fields=5)"
+  ],
+  [
+   48,
+   "Gaius Marius (chars=True, fields=5)"
+  ],
+  [
+   48,
+   "Lucius Cornelius Sulla (chars=True, fields=5)"
+  ],
+  [
+   48,
+   "Marcus Antonius (Mark Antony) (chars=True, fields=5)"
+  ],
+  [
+   49,
+   "Imperator Caesar Augustus (chars=True, fields=5)"
+  ]
+ ],
+ "dice_glyphs": [
+  [
+   13,
+   "1 glyph token(s): ['advantage']"
+  ],
+  [
+   14,
+   "1 glyph token(s): ['triumph']"
+  ],
+  [
+   14,
+   "2 glyph token(s): ['boost boost', 'boost']"
+  ],
+  [
+   14,
+   "2 glyph token(s): ['boost boost', 'setback']"
+  ],
+  [
+   14,
+   "2 glyph token(s): ['success', 'boost']"
+  ],
+  [
+   14,
+   "3 glyph token(s): ['advantage advantage', 'boost', 'setback']"
+  ],
+  [
+   14,
+   "3 glyph token(s): ['success', 'advantage', 'boost']"
+  ],
+  [
+   15,
+   "1 glyph token(s): ['boost']"
+  ],
+  [
+   17,
+   "1 glyph token(s): ['advantage']"
+  ],
+  [
+   17,
+   "1 glyph token(s): ['boost']"
+  ],
+  [
+   17,
+   "1 glyph token(s): ['difficulty difficulty difficulty']"
+  ],
+  [
+   17,
+   "2 glyph token(s): ['boost', 'difficulty difficulty difficulty difficulty']"
+  ],
+  [
+   17,
+   "2 glyph token(s): ['boost', 'setback']"
+  ],
+  [
+   18,
+   "1 glyph token(s): ['boost']"
+  ],
+  [
+   18,
+   "1 glyph token(s): ['difficulty difficulty difficulty']"
+  ],
+  [
+   18,
+   "1 glyph token(s): ['difficulty difficulty']"
+  ],
+  [
+   18,
+   "1 glyph token(s): ['setback setback']"
+  ],
+  [
+   18,
+   "1 glyph token(s): ['setback']"
+  ],
+  [
+   18,
+   "2 glyph token(s): ['boost', 'boost boost']"
+  ],
+  [
+   18,
+   "2 glyph token(s): ['difficulty difficulty', 'setback']"
+  ],
+  [
+   19,
+   "1 glyph token(s): ['boost boost']"
+  ],
+  [
+   19,
+   "1 glyph token(s): ['boost']"
+  ],
+  [
+   19,
+   "3 glyph token(s): ['boost', 'boost boost boost', 'despair']"
+  ],
+  [
+   28,
+   "4 glyph token(s): ['advantage', 'triumph', 'threat', 'despair']"
+  ],
+  [
+   28,
+   "7 glyph token(s): ['boost', 'boost boost', 'setback', 'setback setback']"
+  ],
+  [
+   29,
+   "1 glyph token(s): ['advantage']"
+  ],
+  [
+   30,
+   "2 glyph token(s): ['boost boost', 'setback']"
+  ],
+  [
+   30,
+   "7 glyph token(s): ['boost', 'boost', 'success', 'advantage']"
+  ],
+  [
+   31,
+   "2 glyph token(s): ['advantage advantage advantage', 'boost boost']"
+  ],
+  [
+   31,
+   "3 glyph token(s): ['boost', 'triumph', 'despair']"
+  ],
+  [
+   33,
+   "2 glyph token(s): ['advantage', 'setback']"
+  ],
+  [
+   34,
+   "1 glyph token(s): ['triumph']"
+  ],
+  [
+   37,
+   "1 glyph token(s): ['triumph']"
+  ],
+  [
+   37,
+   "4 glyph token(s): ['advantage', 'threat', 'advantage', 'threat']"
+  ]
+ ],
+ "table_fullwidth": [
+  [
+   16,
+   "9col x 11row | Weapon / Skill / Dam / Crit / Range / Enc / HP / Price/Rarity / Specia"
+  ],
+  [
+   17,
+   "6col x 8row | Armor / Shield / Soak / Def / Enc / HP / Price/Rarity"
+  ],
+  [
+   28,
+   "3col x 6row | Starting Dignitas / Who / Dignitas"
+  ],
+  [
+   29,
+   "3col x 10row | d10 / Desire (what they chase) / Fear (what they dread)"
+  ],
+  [
+   29,
+   "3col x 10row | d10 / Strength (what steadies them) / Flaw (what undoes them)"
+  ],
+  [
+   29,
+   "4col x 4row | Audience / Size / Check difficulty / Strain threshold"
+  ]
+ ],
+ "procedure": [
+  [
+   31,
+   "Using Favors"
+  ]
+ ],
+ "readaloud": [
+  [
+   32,
+   "Before cock-crow, a hammering at the door. Yo"
+  ],
+  [
+   32,
+   "The torches of the envoys' escort bob toward "
+  ],
+  [
+   33,
+   "Cicero yields the floor. A young Gaius Julius"
+  ],
+  [
+   33,
+   "Sicily remembers. In a dim Syracusan portico "
+  ],
+  [
+   33,
+   "The benches are packed; half of Rome has come"
+  ],
+  [
+   34,
+   "A magistrate's man finds you in the ash. \u201cThe"
+  ],
+  [
+   34,
+   "You smell it before you see it \u2014 then the sky"
+  ]
+ ]
+}
